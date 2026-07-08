@@ -1,0 +1,172 @@
+# CLAUDE.md for GutCheck
+
+Project context for Claude Code. Read this before writing any code.
+
+## What we are building
+
+GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Tech Hackathon (July 8 to 9, 2026, London). It focuses on colon cancer early signals in underrepresented communities. Users log symptoms in under 20 seconds, see personal and community trends, and generate a doctor-ready report that helps them get taken seriously at the GP.
+
+**The product never diagnoses.** It records symptoms, spots patterns, and when a pattern matches known red flags it says one calm thing: book your GP now, with an NHS 111 link. A clinician interprets.
+
+## Hackathon constraints
+
+- Two-day build. Ship the MVP scope below and nothing more.
+- The demo runs on a phone browser and on desktop. Everything must degrade gracefully.
+- When in doubt, choose simpler, warmer, and fewer screens.
+
+## MVP scope (from team planning session)
+
+### 1. Onboarding
+- a) Create account with email and password (Supabase Auth)
+- b) Mandatory profile: age, demographic, sex, smoker or non-smoker, weight
+- c) Optional profile: family history, NHS GP practice, emergency contact
+- Language dropdown at onboarding. The choice persists to the profile and drives all UI copy.
+
+### 2. Core features
+- **a) Symptom log with three input modes:**
+  - **Tap** opens the symptom grid: blood, changed bowel habit, pain, bloating, fatigue, weight change, with a Bristol-style visual stool picker
+  - **Snap** takes a food photo with ZOE-style nutrition context. Mock the recognition for the hackathon and label it clearly as simulated. Poop logging is grid-based and visual only for MVP. Stool photos are post-MVP.
+  - **Say** opens the AI voice agent and chatbot (Lumi). The user speaks or types in their own language, Claude extracts structured symptoms, and the app confirms with the user before saving.
+- **b) Trends:**
+  - Personal: a symptom timeline over days and weeks
+  - Together (global): anonymous aggregate comparison, filterable by age band
+- **c) GP report:**
+  - One tap to share or download as a clean PDF
+  - Always generated in English for the clinician, regardless of the app language
+
+### 3. Gamification
+- A gentle streak (see the Gamification spec below) plus Lumi mascot reactions
+- No guilt mechanics anywhere. Ever.
+
+## Post-MVP (do NOT build these now)
+- Stool photo analysis
+- Full always-on voice agent
+- Additional languages beyond the launch set
+- Animated Lumi
+- GP-side live viewing link
+
+## Stack
+
+React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Supabase (Auth, Postgres, Edge Functions), Claude API.
+
+## Architecture rules (non-negotiable)
+
+1. **The Claude API key never touches the client.** All AI calls go through Supabase Edge Functions.
+2. **Row-level security on every table** from the first migration. Users can only read and write their own rows. Aggregate queries run through a security-definer function or a dedicated Edge Function that returns only anonymised counts.
+3. Auth tokens live in secure storage (Capacitor Secure Storage on native, never localStorage).
+4. The red-flag check runs server-side on every symptom save through an Edge Function. It is never client-only.
+5. The .env file is gitignored. Never commit keys.
+
+## Data model
+
+- profiles: age, sex, demographic, smoker, weight, language, family_history (nullable), nhs_gp (nullable), emergency_contact (nullable)
+- symptom_logs: symptom_type, severity, input_mode (tap, snap, or say), logged_at
+- food_logs: food_label, nutrition_context (jsonb), logged_at
+- reports: period (daterange), language, pdf_path
+- streaks: current_week_days, lifetime_days, last_logged_at (see the Gamification spec)
+
+## UX and UI principles (seamless and friendly)
+
+The user is often embarrassed and may have been dismissed by a doctor before. Every screen either rebuilds trust or loses her. These rules apply to every component:
+
+1. **One primary action per screen.** The user should never wonder what to do next. Each screen has a single clear call to action in the marigold accent colour.
+2. **Never dead-end the user.** Every flow ends with a confirmation and an obvious way home. Every error state says what happened and offers one recovery action.
+3. **Large touch targets.** Minimum 48px tap areas everywhere. The core audience includes people over 50.
+4. **No typing unless the user chooses it.** Every core flow is completable by tapping alone. Text input exists only as an optional path (the Other field, the chat).
+5. **Progressive disclosure.** Ask follow-up questions only when an answer needs them. A normal day is one tap and done.
+6. **Instant feedback.** Every tap responds within 100ms with a visible state change. Use Framer Motion for gentle transitions, 200 to 300ms, and respect prefers-reduced-motion.
+7. **Loading states are calm.** Use soft skeletons, never spinners with alarming copy. Nothing in this app should ever feel urgent except the red-flag prompt.
+8. **Consistent visual language.** Aubergine for text, warm sand backgrounds, marigold for primary actions, sage for positive states, soft coral reserved exclusively for the red-flag prompt. Rounded corners (14 to 22px), one shadow style.
+9. **Accessibility is not optional.** Visible focus states, aria-pressed on all toggles, colour is never the only signal, text contrast meets WCAG AA.
+10. **Privacy is visible.** The quick-hide control and the "no name, no account needed to browse" reassurance appear where users would naturally worry.
+
+## Copywriting rules (apply to every string in the app and every document)
+
+1. **No em dashes.** Use a comma, a full stop, or the word "and" instead.
+2. **No fragmented or broken sentences.** Every sentence is complete, with a subject and a verb. Punchy is fine. Broken is not.
+3. Warm, plain, dignified. No medical jargon to users and no baby talk either.
+4. Never guilt and never alarm. Reassure where clinically honest, for example: "Blood is often caused by something minor, like piles. Logging it makes sure it is never ignored."
+5. Short sentences are welcome. Aim for one idea per sentence.
+6. Buttons are verbs: "Log today", "See my report", "Show my GP".
+7. The kindness test applies to every string: would this sentence feel kind to someone who just logged blood for the third time? If not, rewrite it.
+
+## Gamification spec: the gentle streak
+
+Streaks in a symptom app must never punish. These are the rules:
+
+1. **Count presence, not perfection.** The headline number is "days Lumi has known you". It is a lifetime counter that only ever goes up and can never be lost.
+2. **Weekly rhythm, not a daily chain.** The active metric is "logged X of 7 days this week". Five out of seven shows the same warm state as seven out of seven. Missing a day never zeroes anything.
+3. **Gaps are absorbed silently.** Returning after a week away shows "Welcome back. Your history is all still here." The app never says "you lost your streak".
+4. **Lumi reacts with warmth on both ends.** Frequent logging makes Lumi bright and chirpy. After a long gap Lumi is gently pleased to see you. Lumi is never disappointed.
+5. **One true achievement.** A single badge exists in the whole app: "You showed your report to a GP." That is the boss level.
+
+### Awards and trophies
+
+The principle: reward progress along the care pathway, courage, and contribution. Never reward symptom content, severity, perfect consecutive chains, or comparison between users. No leaderboards. Trophies appear quietly after the moment is earned and are never shown as pressure toward the next one.
+
+Evidence trophies (the care pathway):
+- First Light: completed the first check-in
+- Seven Days Seen: 7 lifetime log days (never consecutive, always lifetime)
+- The Fortnight: 14 lifetime log days
+- Pattern Keeper: 21 lifetime log days. This mirrors the NICE threshold where persistent symptoms warrant investigation, so the gamification milestone and the clinical milestone are the same number.
+- Report Ready: generated the first GP report
+- Heard: showed the report to a GP. This is the boss level, the only gold trophy, and the only confetti moment in the app.
+- Kit Complete: self-reported returning a FIT test
+
+Courage trophies:
+- Three Ways In: used tap, snap, and say at least once each
+- The Return: came back after 7 or more days away. Copy: "You came back. That is what matters."
+
+Contribution trophies:
+- Counted In: opted into anonymous research sharing. Copy: "Communities like yours just became more visible."
+- Five of Five: logged all five plant groups in one week
+
+All trophy names, icons, and unlock copy follow the copywriting rules and the kindness test.
+
+## Notifications spec (retention, Lumi-voiced)
+
+Notifications are the retention engine. Every notification is written in Lumi's voice and obeys the copywriting rules. Use the Capacitor Local Notifications plugin for MVP. Push infrastructure (FCM and APNs) is post-MVP.
+
+Notification types, in priority order:
+
+1. **Daily anchor.** One per day at the routine moment chosen at onboarding, for example "with my morning tea" or "after evening prayers". Never a raw clock time in the copy. Include notification action buttons: "All fine" logs a good day instantly and "Something's off" deep-links into the check-in.
+2. **Evidence milestone.** Sent when logging crosses 7, 14, and 21 days. Example: "You have logged 14 days. Your report just got stronger."
+3. **Weekly pattern note.** One per week, for example Sunday evening: "Your week in patterns is ready."
+4. **Community pull.** At most monthly: "412 women added their signals this month. You are part of something."
+5. **Red-flag follow-up.** If the red-flag prompt was shown and the user has not confirmed booking a GP within 3 days, send exactly one gentle nudge: "That pattern we spotted is still worth a call. Your report is ready whenever you are." This notification never repeats within the same episode.
+
+Hard rules:
+
+- Maximum one notification per day across all types. The red-flag follow-up is the only exception and even it respects quiet hours.
+- After 10 unanswered daily anchors, drop to weekly automatically. Never escalate frequency to win someone back.
+- Quiet hours on by default (22:00 to 08:00 local).
+- Frequency and routine-anchor controls are one tap from the home screen.
+- Never mention losing anything. No streak threats, no guilt, no alarm words. The kindness test applies to every notification string.
+
+## Red-flag rules (server-side)
+
+Trigger the "book your GP now, here is NHS 111" prompt when any of these occur:
+- Blood logged on 2 or more days within 14 days
+- Any bowel habit change persisting 21 days or more
+- Unexplained weight change and fatigue together
+- Dark or black stools logged once
+
+The prompt is calm, appears once per episode, and never names a condition.
+
+## i18n
+
+- The language dropdown appears at onboarding. All UI strings go through the i18n layer from day one. No hardcoded copy in components.
+- Launch languages: English plus at least one demo language. Tagalog is verified by a team member.
+- The GP report always renders in English. The Say flow accepts any language Claude can parse.
+
+## Conventions
+
+- TypeScript strict mode with no use of any
+- Components stay small and flat: src/screens/, src/components/, src/lib/ (supabase client, i18n, claude helpers)
+- Tailwind utility classes with design tokens in tailwind.config (the aubergine, sand, and marigold palette)
+- Edge Functions live in supabase/functions/ with one per concern: extract-symptoms, red-flag-check, generate-report, aggregate-trends
+- Commit style is short and imperative, for example "add streak freeze logic"
+
+## Team
+
+Kate, Aanya, Veronica, Ana-Iulia, Janelle. ZOE Hackathon, July 2026.
