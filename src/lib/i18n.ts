@@ -7,6 +7,15 @@ const en = {
   tagline: 'Track the symptoms nobody talks about. Walk into your GP with evidence.',
   logToday: 'Log today',
   scaffoldNote: 'The app is under construction. This screen confirms the scaffold runs.',
+  foodFruit: 'Fruit',
+  foodVegetables: 'Vegetables',
+  foodGrains: 'Grains',
+  foodLegumes: 'Legumes',
+  foodNuts: 'Nuts',
+  foodRedMeat: 'Red meat',
+  foodProcessedMeat: 'Processed meat',
+  foodFish: 'Fish',
+  foodAlcohol: 'Alcohol',
 } as const
 
 export type CopyKey = keyof typeof en
