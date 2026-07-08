@@ -46,13 +46,13 @@ flowchart TB
         UI[Screens: Log, Trends, Report]
         SEC[Secure storage for tokens]
     end
-    subgraph Vercel
-        FE[Static frontend]
-        API[Serverless functions in api/]
+    subgraph Railway [Railway Node server]
+        FE[Static frontend from dist/]
+        API[API routes under /api]
     end
-    subgraph Data
-        CLERK[Clerk auth]
-        DB[(Neon Postgres, every query filtered by user)]
+    subgraph Supabase [Supabase, team account]
+        AUTH[Auth]
+        DB[(Postgres, RLS plus per-user filters)]
     end
     subgraph External
         CLAUDE[Claude API]
@@ -60,7 +60,7 @@ flowchart TB
         ZOE[ZOE nutrition]
         PDF[PDF generation]
     end
-    UI --> CLERK
+    UI --> AUTH
     UI --> API
     API --> DB
     API --> CLAUDE
@@ -69,7 +69,7 @@ flowchart TB
     API --> PDF
 ```
 
-The Claude and ElevenLabs API keys never touch the client. All AI and voice calls route through serverless functions, and every database query is filtered by the signed-in user's id, because gut data deserves bank-grade privacy.
+The Claude and ElevenLabs API keys never touch the client. All AI and voice calls route through the server, every database query is filtered by the signed-in user's id, and row-level security is enabled on every table, because gut data deserves bank-grade privacy.
 
 ## How a spoken log becomes structured data
 
@@ -77,7 +77,7 @@ The Claude and ElevenLabs API keys never touch the client. All AI and voice call
 sequenceDiagram
     participant U as User
     participant App
-    participant API as Serverless function
+    participant API as API route
     participant EL as ElevenLabs
     participant C as Claude
     U->>App: "Stomach's been off since Tuesday, saw some blood today"
@@ -140,19 +140,21 @@ git clone git@github.com:janelletam-dev/gutcheck.git
 
 cd gutcheck
 npm install
-cp .env.example .env   # add your keys: Neon, Clerk, Claude, ElevenLabs
-npm run dev
+cp .env.example .env   # add your keys: Supabase, Claude, ElevenLabs
+npm run dev            # frontend
+npm run dev:api        # API server, in a second terminal
 ```
 
 ```bash
 npm run build      # production build
+npm start          # what Railway runs: one server for dist/ and /api
 npx cap sync       # sync to native shells
-npm run db:push    # apply Drizzle migrations to Neon
+npm run db:push    # apply Drizzle migrations to Supabase Postgres
 ```
 
 ## Stack
 
-React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Vercel serverless functions, Neon Postgres with Drizzle, Clerk auth, Claude API, ElevenLabs voice, ZOE nutrition integration.
+React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Hono on Railway, Supabase (Auth and Postgres) with Drizzle, Claude API, ElevenLabs voice, ZOE nutrition integration.
 
 ## Roadmap
 

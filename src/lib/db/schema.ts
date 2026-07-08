@@ -13,7 +13,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { SYMPTOM_TYPES } from '../symptoms'
 
-// Every table carries user_id (the Clerk user id). It is never optional.
+// Every table carries user_id (the Supabase Auth user id). It is never optional.
 // Every query in api/ filters by it. No exceptions.
 
 export const symptomTypeEnum = pgEnum('symptom_type', SYMPTOM_TYPES)
