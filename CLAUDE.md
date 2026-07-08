@@ -81,6 +81,7 @@ The user is often embarrassed and may have been dismissed by a doctor before. Ev
 8. **Consistent visual language.** Aubergine for text, warm sand backgrounds, marigold for primary actions, sage for positive states, soft coral reserved exclusively for the red-flag prompt. Rounded corners (14 to 22px), one shadow style.
 9. **Accessibility is not optional.** Visible focus states, aria-pressed on all toggles, colour is never the only signal, text contrast meets WCAG AA.
 10. **Privacy is visible.** The quick-hide control and the "no name, no account needed to browse" reassurance appear where users would naturally worry.
+11. **One mobile layout everywhere.** GutCheck is a mobile app delivered through the browser. Every screen is designed at mobile width only. On larger screens the whole app renders inside the centred mobile frame component (max width 430px) on the deep sand backdrop. There are no desktop layouts, no responsive breakpoints inside the frame, and no interaction may depend on hover. All screens render inside the shared MobileFrame component, never outside it.
 
 ## Interaction patterns (flow decisions, not visual design)
 
