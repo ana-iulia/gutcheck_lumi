@@ -82,6 +82,13 @@ The user is often embarrassed and may have been dismissed by a doctor before. Ev
 9. **Accessibility is not optional.** Visible focus states, aria-pressed on all toggles, colour is never the only signal, text contrast meets WCAG AA.
 10. **Privacy is visible.** The quick-hide control and the "no name, no account needed to browse" reassurance appear where users would naturally worry.
 
+## Interaction patterns (flow decisions, not visual design)
+
+The visual design is coming from the team. Do not invent UI. These flow decisions are locked and apply whatever the screens end up looking like:
+
+1. **The "most people" anchor.** The Bristol picker and every severity choice show where most people sit, for example "Types 3 and 4 are the most common." It answers "is this normal?" at the exact moment the worry appears, which is the same emotional job the Together trends do. Anchors use static, clinically sensible copy for MVP. The aggregate-trends endpoint can feed them live numbers later.
+2. **Check-in flow in the shape of Visible's, flow only.** One daily check-in entry point on the home screen. Symptoms are rated none, mild, moderate or severe in a single pass with one primary action. A "use previous answers" quick-fill keeps a repeat day under 20 seconds. The flow always ends with a confirmation and an obvious way home.
+
 ## Copywriting rules (apply to every string in the app and every document)
 
 1. **No em dashes.** Use a comma, a full stop, or the word "and" instead.
