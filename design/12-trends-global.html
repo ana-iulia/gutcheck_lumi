@@ -15,17 +15,27 @@
 }
 body{width:100%;height:100dvh;overflow:hidden;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
 .screen{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column}
+
+/* header */
 .header{padding:clamp(24px,4vh,40px) clamp(24px,6vw,36px) 16px;flex-shrink:0}
 h1{font-size:clamp(17px,5vw,22px);font-weight:900;margin-bottom:4px}
 .sub{font-size:13px;color:var(--plum-muted);font-weight:500}
 
-.tab-toggle{display:flex;background:var(--border);border-radius:12px;padding:3px;margin:0 clamp(24px,6vw,36px) 16px;flex-shrink:0}
-.ttab{flex:1;padding:10px;border-radius:10px;border:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;background:transparent;color:var(--plum-muted)}
-.ttab.active{background:var(--white);color:var(--plum);box-shadow:0 1px 6px rgba(58,36,67,0.1)}
+/* toggle */
+.tab-toggle{display:flex;background:var(--white);border:1.5px solid var(--sage);border-radius:99px;padding:3px;margin:0 clamp(24px,6vw,36px) 16px;flex-shrink:0}
+.ttab{flex:1;padding:10px;border-radius:99px;border:none;font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;background:transparent;color:var(--plum);transition:background .18s,color .18s}
+.ttab.active{background:var(--sage);color:var(--white)}
 
-.body{flex:1;overflow-y:auto;padding:0 clamp(24px,6vw,36px);display:flex;flex-direction:column;gap:14px}
+/* scrollable body */
+.body{flex:1;overflow-y:auto;padding:0 clamp(24px,6vw,36px) 16px;display:flex;flex-direction:column;gap:14px}
 
-/* privacy banner */
+/* belonging banner */
+.belong-banner{background:var(--sage-pale);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;border:1px solid rgba(127,182,164,0.3)}
+.belong-icon{flex-shrink:0;color:var(--sage-dark)}
+.belong-text{font-size:14px;font-weight:700;color:var(--sage-dark);line-height:1.5}
+.belong-text span{font-weight:900}
+
+/* privacy note */
 .privacy-banner{background:var(--marigold-pale);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;border:1px solid rgba(15,107,92,0.2)}
 .privacy-icon{font-size:20px;flex-shrink:0}
 .privacy-text{font-size:13px;line-height:1.5;color:var(--plum);font-weight:500}
@@ -36,38 +46,35 @@ h1{font-size:clamp(17px,5vw,22px);font-weight:900;margin-bottom:4px}
 .filter-label{font-size:12.5px;font-weight:700;color:var(--plum-muted);white-space:nowrap}
 .filter-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .filter-chips::-webkit-scrollbar{display:none}
-.chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);font-family:'Nunito',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--plum-muted)}
-.chip.active{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
+.chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);font-family:'Nunito',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--plum-muted);background:var(--white);transition:all .15s}
+.chip.active{background:var(--sage);border-color:var(--sage);color:var(--white)}
 
+/* cards */
 .card{background:var(--white);border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(58,36,67,0.06)}
-.card-title{font-size:12.5px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.2px;margin-bottom:12px}
+.card-title{font-size:12.5px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:14px}
 
-/* stat grid */
+/* stat 2x2 grid */
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat-cell{background:var(--cream);border-radius:14px;padding:14px;text-align:center}
-.stat-big{font-size:28px;font-weight:900;color:var(--sage-dark);line-height:1}
-.stat-label{font-size:12px;color:var(--plum-muted);margin-top:4px;font-weight:600;line-height:1.35}
+.stat-cell{background:var(--cream);border-radius:14px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.stat-icon{font-size:18px;line-height:1}
+.stat-big{font-size:26px;font-weight:900;color:var(--sage-dark);line-height:1}
+.stat-label{font-size:11.5px;color:var(--plum-muted);font-weight:600;line-height:1.35}
 
-/* bar comparison */
-.compare-item{margin-bottom:14px}
-.compare-item:last-child{margin-bottom:0}
-.compare-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.compare-name{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px}
-.compare-emoji{font-size:16px}
-.compare-pct{font-size:12.5px;font-weight:700;color:var(--plum-muted)}
-.compare-bars{display:flex;flex-direction:column;gap:5px}
-.bar-row{display:flex;align-items:center;gap:8px}
-.bar-label{font-size:11px;font-weight:600;color:var(--plum-muted);width:38px;text-align:right;flex-shrink:0}
-.bar-track{flex:1;height:9px;background:var(--border);border-radius:99px;overflow:hidden}
-.bar-fill{height:100%;border-radius:99px}
-.bar-fill.you{background:var(--sage)}
-.bar-fill.community{background:var(--sage-light)}
+/* ranked symptom list */
+.rank-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.rank-row:last-child{border-bottom:none}
+.rank-emoji{font-size:17px;width:24px;text-align:center;flex-shrink:0}
+.rank-name{font-size:13.5px;font-weight:600;flex:1;color:var(--plum)}
+.rank-bar-wrap{width:80px;height:7px;background:var(--border);border-radius:99px;overflow:hidden;flex-shrink:0}
+.rank-bar{height:100%;border-radius:99px;background:var(--sage)}
+.rank-pct{font-size:12px;font-weight:700;color:var(--plum-muted);width:30px;text-align:right;flex-shrink:0}
 
-/* edu card */
-.edu-banner{background:linear-gradient(135deg,var(--plum),#5A3A68);border-radius:18px;padding:20px;color:white}
-.edu-banner-label{font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;opacity:0.7;margin-bottom:8px}
-.edu-banner-title{font-size:18px;font-weight:800;line-height:1.35;margin-bottom:12px}
-.edu-banner-btn{padding:11px 20px;background:var(--marigold);color:white;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+/* did you know */
+.edu-banner{background:var(--sage-dark);border-radius:18px;padding:20px}
+.edu-label{font-size:10.5px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;color:var(--sage-pale);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.edu-bulb{color:var(--marigold-pale)}
+.edu-title{font-size:16px;font-weight:800;line-height:1.45;color:var(--white);margin-bottom:14px}
+.edu-btn{padding:11px 20px;background:var(--cream);color:var(--sage-dark);border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer}
 
 /* tab bar */
 .tab-bar{height:clamp(60px,9vh,80px);background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
@@ -76,28 +83,443 @@ h1{font-size:clamp(17px,5vw,22px);font-weight:900;margin-bottom:4px}
 .tab.active .tab-icon-wrap{background:var(--sage-pale)}
 .tab-label{font-size:10.5px;font-weight:700;color:var(--plum-muted)}
 .tab.active .tab-label{color:var(--sage-dark)}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   WARM PAPER + INK THEME — colours, weights, borders, depth only.
+   Layout, spacing, copy, icons, font-family, and JS: unchanged.
+═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Root token overrides ── */
+:root{
+  --plum:          #0f6b5c;
+  --plum-muted:    #6b6250;
+  --sage:          #3F6B4A;
+  --sage-dark:     #3F6B4A;
+  --sage-light:    #3F6B4A;
+  --sage-pale:     #faf6f0;
+  --marigold:      #3F6B4A;
+  --marigold-pale: #faf6f0;
+  --cream:         #faf6f0;
+  --white:         #faf6f0;
+  --border:        #ddd4c0;
+  --sand:          #faf6f0;
+}
+
+/* ── 2. Page background and text ── */
+body{
+  background: #faf6f0 !important;
+  color: #0f6b5c !important;
+}
+.screen{ background: #faf6f0 !important; }
+
+/* ── 3. Cards — flat 1px border, same background as page, 8px radius ── */
+.card,.field-card,.today-card,.week-card,.report-card,.explain-card,
+.consist-card,.streak-section,.streak-banner,.belong-banner,
+.privacy-banner,.confirm-card,.gus-bubble,.sym-chips,
+.acct-header,.strength-card,.insight-card,.stat-cell{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+/* share-confirm: subtle tint to signal a completed action */
+.share-confirm{
+  background: #eaf0e8 !important;
+  border: 1px solid #3F6B4A !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+
+/* ── 4. Header bands ── */
+.hero,.gus-strip{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+.acct-header{
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+
+/* ── 5. Tab bar ── */
+.tab-bar{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.tab-label{color:#6b6250 !important;font-weight:700 !important;}
+.tab.active .tab-label{color:#0f6b5c !important;font-weight:800 !important;}
+.tab-icon-wrap svg path,.tab-icon-wrap svg polyline,.tab-icon-wrap svg circle{stroke:#3F6B4A !important;}
+.tab.active .tab-icon-wrap svg path,
+.tab.active .tab-icon-wrap svg polyline,
+.tab.active .tab-icon-wrap svg circle{stroke:#0f6b5c !important;}
+.tab.active .tab-icon-wrap{background:transparent !important;}
+
+/* ── 6. Primary buttons ── */
+.btn-primary,.save-btn,.done-btn,.log-now-btn,.confirm-yes,
+button.btn-save,#generate-btn,#share-btn,#gp-save-btn,#gp-save,#ec-save{
+  background: #0f6b5c !important;
+  color: #faf6f0 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* ── 7. Secondary / ghost buttons ── */
+.btn-ghost,.btn-secondary,.confirm-no,.overlay-back,
+.gp-back,.add-btn,.back-btn,.btn-outline{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.btn-outline.next{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+}
+.edu-btn,.voice-btn{
+  background: rgba(250,246,240,0.15) !important;
+  border: 1px solid rgba(250,246,240,0.4) !important;
+  color: #faf6f0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.quick-fill{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+.quick-fill svg path{stroke:#6b6250 !important;}
+
+/* ── 8. Input fields ── */
+.input,.gp-input,.hw-input,.hw-input-sm,.form-input,
+.text-input,.detail-input,.chat-text{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.name-input{background:transparent !important;border:none !important;color:#0f6b5c !important;}
+.range-select{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+}
+.input::placeholder,.gp-input::placeholder,.hw-input::placeholder,
+.hw-input-sm::placeholder,.name-input::placeholder,.form-input::placeholder,
+.text-input::placeholder,.detail-input::placeholder,.chat-text::placeholder{
+  color: #6b6250 !important;
+}
+.input:focus,.gp-input:focus,.form-input:focus,.detail-input:focus{
+  border-color: #3F6B4A !important;
+  box-shadow: none !important;
+}
+
+/* ── 9. Mode / timeline tab toggles — underline selected state ── */
+.tab-toggle,.mode-toggle{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab,.mode-btn{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  color: #6b6250 !important;
+  font-weight: 700 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab.active,.mode-btn.active{
+  color: #0f6b5c !important;
+  font-weight: 800 !important;
+  border-bottom: 2px solid #0f6b5c !important;
+  background: transparent !important;
+}
+.filter-count{background:#0f6b5c !important;color:#faf6f0 !important;}
+
+/* ── 10. Chips — unselected: flat, no fill ── */
+.period-chip,.chip,.eth-chip,.unit-btn,.sym-chip,
+.sev-btn,.weight-btn,.sex-opt,.toggle-opt,.filter-btn{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  box-shadow: none !important;
+}
+.sex-opt-label,.toggle-opt-label,.mood-label,.btype-num,.swatch-label{color:#6b6250 !important;}
+
+/* ── 11. Chips — selected: outline only, no fill ── */
+.period-chip.active,.chip.active,.eth-chip.active,.unit-btn.active,
+.sym-chip.active,.sev-btn.active,.weight-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+.sex-opt.selected,.toggle-opt.active,.btype.active,.mood-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+}
+.sex-opt.selected .sex-opt-label,.toggle-opt.active .toggle-opt-label{
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+
+/* ── 12. Switches ── */
+.switch{background:#3F6B4A !important;}
+.switch.off{background:#ddd4c0 !important;}
+.switch-thumb,.toggle-thumb{background:#faf6f0 !important;}
+.toggle-switch{background:#ddd4c0 !important;}
+.toggle-switch.on{background:#3F6B4A !important;}
+
+/* ── 13. Progress bars ── */
+.progress-bar,.strength-bar-wrap,.completeness-bar-wrap{background:#ddd4c0 !important;}
+.progress-fill,.strength-fill,#strength-fill,.completeness-fill{background:#0f6b5c !important;}
+
+/* ── 14. Pips ── */
+.pip{background:#ddd4c0 !important;}
+.pip.done{background:#0f6b5c !important;}
+.pip.today{background:#3F6B4A !important;}
+
+/* ── 15. Day dots / week circles ── */
+.day-dot{background:#ddd4c0 !important;color:#6b6250 !important;}
+.day-dot.logged{background:#0f6b5c !important;color:#faf6f0 !important;}
+.day-dot.today{background:#3F6B4A !important;color:#faf6f0 !important;}
+.day-circle.logged{background:#0f6b5c !important;}
+.day-circle.empty{background:#faf6f0 !important;border-color:#ddd4c0 !important;}
+.day-circle.today-pending{background:#faf6f0 !important;border-color:#3F6B4A !important;}
+.today-dot{background:#3F6B4A !important;}
+
+/* ── 16. Community bars ── */
+.rank-bar-wrap,.freq-bar-wrap{background:#ddd4c0 !important;}
+.rank-bar,.freq-bar{background:#0f6b5c !important;}
+.stat-big,.streak-num{color:#0f6b5c !important;}
+
+/* ── 17. List-style rows — bottom divider only, no box ── */
+.missing-item,.edu-item,.freq-row,.rank-row,.notif-row,.detail-row,.profile-row{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.or-line,.notif-divider{background:#ddd4c0 !important;}
+.detail-header{border-bottom:1px solid #ddd4c0 !important;}
+.rc-head{border-bottom-color:#ddd4c0 !important;}
+.consist-stat+.consist-stat{border-left-color:#ddd4c0 !important;}
+
+/* ── 18. "Did you know" — single high-contrast block, stays dark ── */
+.edu-banner{
+  background: #0f6b5c !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.edu-banner .edu-label,.edu-banner .edu-title,
+.edu-banner p,.edu-banner span{color:#faf6f0 !important;}
+.edu-banner .edu-btn{
+  background: rgba(250,246,240,0.15) !important;
+  color: #faf6f0 !important;
+  border: 1px solid rgba(250,246,240,0.35) !important;
+  border-radius: 8px !important;
+}
+
+/* ── 19. Insight card ── */
+.insight-card{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.insight-text{color:#0f6b5c !important;}
+.insight-sub{color:#6b6250 !important;}
+
+/* ── 20. Chat bubbles and input area ── */
+.bubble.lumi{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  box-shadow: none !important;
+}
+.bubble.user{background:#0f6b5c !important;color:#faf6f0 !important;border:none !important;}
+.chat-input-area,.input-area{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.chat-send,.send-btn{background:#0f6b5c !important;border-radius:8px !important;}
+.chat-mic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;border-radius:8px !important;}
+.msg-av{background:#3F6B4A !important;}
+
+/* ── 21. Symptom grid ── */
+.sym-cell{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.sym-cell.logged{background:#faf6f0 !important;border:1.5px solid #0f6b5c !important;}
+.sym-label{color:#0f6b5c !important;}
+.sym-cell.logged .sym-label{color:#0f6b5c !important;font-weight:700 !important;}
+.req-tag{background:#3F6B4A !important;color:#faf6f0 !important;}
+
+/* ── 22. Detail view ── */
+.detail-view{background:#faf6f0 !important;border-top:1px solid #ddd4c0 !important;}
+.detail-title{color:#0f6b5c !important;}
+.detail-back,.sec{color:#3F6B4A !important;}
+.tag{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+.tag-x{color:#6b6250 !important;}
+
+/* ── 23. Overlays / form sheets ── */
+.overlay,#gp-view,#gp-overlay,#ec-overlay{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── 24. GP explain box ── */
+.gp-explain{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+
+/* ── 25. Consist card internals ── */
+.consist-nums{background:transparent !important;border:none !important;}
+.consist-num{color:#0f6b5c !important;}
+.consist-label,.consist-nudge{color:#6b6250 !important;}
+
+/* ── 26. Learn More icons ── */
+.edu-icon{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  border-radius: 8px !important;
+}
+.edu-icon svg path,.edu-icon svg rect,.edu-icon svg circle{stroke:#3F6B4A !important;}
+.status-icon{background:#faf6f0 !important;}
+
+/* ── 27. Register / onboarding ── */
+.logo-text{color:#0f6b5c !important;}
+.optional-badge{background:#faf6f0 !important;color:#6b6250 !important;border:1px solid #ddd4c0 !important;}
+.dot{background:#ddd4c0 !important;}
+.dot.active{background:#0f6b5c !important;}
+/* remove decorative background circles */
+.bg-circle-1,.bg-circle-2{opacity:0 !important;}
+.avatar,.profile-pic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+
+/* meet-Lumi speech bubble */
+.bubble:not(.lumi):not(.user){
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.bubble::before{border-bottom-color:#ddd4c0 !important;}
+.bubble-text{color:#6b6250 !important;}
+.bubble-text strong,.bubble-name{color:#0f6b5c !important;}
+.gus-bubble::after{border-top-color:#faf6f0 !important;}
+
+/* slides */
+.slide-title{color:#0f6b5c !important;}
+.slide-label,.slide-body{color:#6b6250 !important;}
+
+/* ── 28. Key text overrides ── */
+h1,h2,h3{color:#0f6b5c !important;}
+.notif-text,.missing-label,.profile-name,.status-headline,
+.streak-headline,.greeting-big,.rc-wordmark,.overlay-title,
+.detail-title,.edu-title{color:#0f6b5c !important;}
+.belong-text,.belong-text span,.privacy-text strong{color:#0f6b5c !important;}
+.greeting-small,.greeting,.subtext{color:#3F6B4A !important;}
+.footer p,.footer a{color:#6b6250 !important;}
+.login-row{color:#6b6250 !important;}
+.login-row a{color:#3F6B4A !important;}
+.form-warn,.gp-warn,.blood-warn{color:#c0392b !important;}
+.strength-pct,.completeness-pct{color:#0f6b5c !important;}
+.card-title{color:#6b6250 !important;}
+.card-title-icon{color:#3F6B4A !important;}
+.gus-name{color:#0f6b5c !important;}
+.confirm-title{color:#3F6B4A !important;}
+.explain-text,.gp-explain p{color:#6b6250 !important;}
+.belong-icon{color:#3F6B4A !important;}
+
+/* ── 29. SVG icons — default accent, active ink ── */
+.filter-btn svg path,.filter-chevron path{stroke:#3F6B4A !important;}
+.tab-icon-wrap svg path{stroke:#3F6B4A !important;}
+
+/* ── 30. Slider ── */
+.slider::-webkit-slider-thumb{background:#0f6b5c !important;border-color:#ddd4c0 !important;}
+
+/* ── 31. Warning / error text ── */
+.form-warn{color:#c0392b !important;}
+
 </style>
 </head>
 <body>
 <div class="screen">
+
   <div class="header">
     <h1>Your trends</h1>
     <p class="sub">You are part of something bigger.</p>
   </div>
 
+  <!-- Toggle -->
   <div class="tab-toggle">
     <button class="ttab">My patterns</button>
     <button class="ttab active">Community</button>
   </div>
 
   <div class="body">
+
+    <!-- Belonging banner -->
+    <div class="belong-banner">
+      <div class="belong-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="9" cy="10" r="4" stroke="#0F6B5C" stroke-width="1.8" fill="none"/>
+          <circle cx="19" cy="10" r="4" stroke="#0F6B5C" stroke-width="1.8" fill="none"/>
+          <path d="M2 22c0-4 3.1-7 7-7" stroke="#0F6B5C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M26 22c0-4-3.1-7-7-7" stroke="#0F6B5C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M10 22c0-3 1.8-5 4-5s4 2 4 5" stroke="#0F6B5C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="belong-text">You are one of <span>412 people</span> in your age group who logged symptoms this month.</div>
+    </div>
+
     <!-- Privacy note -->
     <div class="privacy-banner">
       <div class="privacy-icon">🔒</div>
       <div class="privacy-text"><strong>Completely anonymous.</strong> Only totals and percentages are shown. No individual data is ever shared.</div>
     </div>
 
-    <!-- Age filter -->
+    <!-- Age band filter -->
     <div class="filter-row">
       <div class="filter-label">Age band</div>
       <div class="filter-chips">
@@ -109,80 +531,82 @@ h1{font-size:clamp(17px,5vw,22px);font-weight:900;margin-bottom:4px}
       </div>
     </div>
 
-    <!-- Community stats -->
+    <!-- 2x2 stat cards -->
     <div class="card">
       <div class="card-title">This month in your age group</div>
       <div class="stat-grid">
         <div class="stat-cell">
-          <div class="stat-big">412</div>
-          <div class="stat-label">people logged symptoms</div>
-        </div>
-        <div class="stat-cell">
+          <div class="stat-icon">💨</div>
           <div class="stat-big">63%</div>
-          <div class="stat-label">reported bloating as most common</div>
+          <div class="stat-label">logged bloating, the most common symptom</div>
         </div>
         <div class="stat-cell">
-          <div class="stat-big">28%</div>
-          <div class="stat-label">logged 3 or more times per week</div>
+          <div class="stat-icon">💩</div>
+          <div class="stat-big">47%</div>
+          <div class="stat-label">logged Type 4 (typical) as their stool type</div>
         </div>
         <div class="stat-cell">
-          <div class="stat-big">14%</div>
-          <div class="stat-label">generated a GP report</div>
+          <div class="stat-icon">🔗</div>
+          <div class="stat-big">54%</div>
+          <div class="stat-label">of bloating logs also included fatigue that day</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-icon">📋</div>
+          <div class="stat-big">18%</div>
+          <div class="stat-label">who tracked 2+ weeks went on to generate a GP report</div>
         </div>
       </div>
     </div>
 
-    <!-- You vs community -->
+    <!-- Most commonly logged -->
     <div class="card">
-      <div class="card-title">You vs community (30-39)</div>
-      <div class="compare-item">
-        <div class="compare-header">
-          <div class="compare-name"><span class="compare-emoji">💨</span> Bloating</div>
-          <div class="compare-pct">You: 9 days</div>
-        </div>
-        <div class="compare-bars">
-          <div class="bar-row">
-            <div class="bar-label">You</div>
-            <div class="bar-track"><div class="bar-fill you" style="width:64%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">Others</div>
-            <div class="bar-track"><div class="bar-fill community" style="width:54%"></div></div>
-          </div>
-        </div>
+      <div class="card-title">Most commonly logged this month</div>
+      <div class="rank-row">
+        <div class="rank-emoji">💨</div>
+        <div class="rank-name">Bloating</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:63%"></div></div>
+        <div class="rank-pct">63%</div>
       </div>
-      <div class="compare-item">
-        <div class="compare-header">
-          <div class="compare-name"><span class="compare-emoji">😖</span> Pain</div>
-          <div class="compare-pct">You: 7 days</div>
-        </div>
-        <div class="compare-bars">
-          <div class="bar-row">
-            <div class="bar-label">You</div>
-            <div class="bar-track"><div class="bar-fill you" style="width:50%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">Others</div>
-            <div class="bar-track"><div class="bar-fill community" style="width:38%"></div></div>
-          </div>
-        </div>
+      <div class="rank-row">
+        <div class="rank-emoji">😖</div>
+        <div class="rank-name">Pain</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:41%"></div></div>
+        <div class="rank-pct">41%</div>
+      </div>
+      <div class="rank-row">
+        <div class="rank-emoji">😴</div>
+        <div class="rank-name">Fatigue</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:35%"></div></div>
+        <div class="rank-pct">35%</div>
+      </div>
+      <div class="rank-row">
+        <div class="rank-emoji">🚽</div>
+        <div class="rank-name">Bowel changes</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:29%"></div></div>
+        <div class="rank-pct">29%</div>
+      </div>
+      <div class="rank-row">
+        <div class="rank-emoji">🤢</div>
+        <div class="rank-name">Nausea</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:18%"></div></div>
+        <div class="rank-pct">18%</div>
       </div>
     </div>
 
-    <!-- Educational card -->
+    <!-- Did you know -->
     <div class="edu-banner">
-      <div class="edu-banner-label">Did you know</div>
-      <div class="edu-banner-title">Colon cancer is more survivable when caught early. One conversation with your GP can make the difference.</div>
-      <button class="edu-banner-btn">Learn more</button>
+      <div class="edu-label">
+        <span class="edu-bulb">💡</span>
+        Did you know
+      </div>
+      <div class="edu-title">Colon cancer is more survivable when caught early. One conversation with your GP can make the difference.</div>
+      <button class="edu-btn">Learn more</button>
     </div>
+
   </div>
 
   <!-- Tab bar -->
   <div class="tab-bar">
-    <div class="tab">
-      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H14v-5h-4v5H4a1 1 0 01-1-1V9.5z" stroke="#8A7595" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
-      <span class="tab-label">Home</span>
-    </div>
     <div class="tab">
       <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 4v14M4 11h14" stroke="#8A7595" stroke-width="2" stroke-linecap="round"/></svg></div>
       <span class="tab-label">Log</span>
@@ -200,14 +624,24 @@ h1{font-size:clamp(17px,5vw,22px);font-weight:900;margin-bottom:4px}
       <span class="tab-label">Account</span>
     </div>
   </div>
+
 </div>
 <script>
-var TAB_URLS = ['07-home.html','09-log-grid.html','11-trends-personal.html','13-report.html','08-account.html'];
+var TAB_URLS = ['09-log-grid.html','11-trends-personal.html','13-report.html','08-account.html'];
 document.querySelectorAll('.tab-bar .tab').forEach(function(tab, i) {
   tab.style.cursor = 'pointer';
   tab.addEventListener('click', function() { location.href = TAB_URLS[i]; });
 });
-document.querySelectorAll('.tab-toggle .ttab')[0].addEventListener('click', function() { location.href = '11-trends-personal.html'; });
+document.querySelectorAll('.tab-toggle .ttab')[0].addEventListener('click', function() {
+  location.href = '11-trends-personal.html';
+});
+document.querySelectorAll('.filter-chips .chip').forEach(function(chip) {
+  chip.addEventListener('click', function() {
+    document.querySelectorAll('.filter-chips .chip').forEach(function(c) { c.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+document.querySelector('.edu-btn').addEventListener('click', function() { location.href = '08-account.html'; });
 </script>
 
 </body>
