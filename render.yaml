@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: gutcheck-app
+    env: python
+    rootDir: .
+    buildCommand: |
+      cd ui
+      npm ci
+      npm run build
+      cd ..
+      pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

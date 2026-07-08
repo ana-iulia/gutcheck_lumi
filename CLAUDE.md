@@ -17,7 +17,7 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 ## MVP scope (from team planning session)
 
 ### 1. Onboarding
-- a) Create account with email and password (Clerk)
+- a) Create account with email and password (Supabase Auth on the team account)
 - b) Mandatory profile: age, demographic, sex, smoker or non-smoker, weight
 - c) Optional profile: family history, NHS GP practice, emergency contact
 - Language dropdown at onboarding. The choice persists to the profile and drives all UI copy.
@@ -47,13 +47,13 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 
 ## Stack
 
-React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Vercel serverless functions, Neon Postgres with Drizzle ORM, Clerk auth, Claude API, ElevenLabs API for voice.
+React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, a Hono Node server deployed on Railway, Supabase (Auth and Postgres, on the team account) with Drizzle ORM, Claude API, ElevenLabs API for voice.
 
 ## Architecture rules (non-negotiable)
 
-1. **The Claude and ElevenLabs API keys never touch the client.** All AI and voice calls go through Vercel serverless functions in api/.
-2. **Per-user isolation on every query.** Every table carries a user_id column. Every API route resolves the user id from the Clerk session and every read and write filters by it. No query ships without a user filter. Aggregate queries run through a dedicated endpoint that returns only anonymised counts, never rows.
-3. Clerk manages sessions. On native shells tokens live in Capacitor Secure Storage, never localStorage.
+1. **The Claude and ElevenLabs API keys never touch the client.** All AI and voice calls go through the Node server in server/. The Supabase service role key is server-side only too.
+2. **Per-user isolation on every query.** Every table carries a user_id column. Every API route resolves the user id from the Supabase Auth token and every read and write filters by it. No query ships without a user filter. RLS is enabled on every table as defense in depth (supabase/rls.sql), and the client never talks to the tables directly, only to the /api routes. Aggregate queries run through a dedicated endpoint that returns only anonymised counts, never rows.
+3. Supabase Auth manages sessions. On native shells tokens live in Capacitor Secure Storage, never localStorage.
 4. The red-flag check runs server-side on every symptom save, inside the save endpoint. It is never client-only.
 5. The .env file is gitignored. Never commit keys.
 
@@ -172,9 +172,10 @@ The prompt is calm, appears once per episode, and never names a condition.
 ## Conventions
 
 - TypeScript strict mode with no use of any
-- Components stay small and flat: src/screens/, src/components/, src/lib/ (db client, i18n, claude and elevenlabs helpers)
+- Components stay small and flat: src/screens/, src/components/, src/lib/ (db client, supabase auth client, i18n, claude and elevenlabs helpers)
 - Tailwind v4 utility classes with design tokens defined in the @theme block in src/index.css (the aubergine, sand, and marigold palette)
-- Serverless functions live in api/ with one per concern: stt (ElevenLabs speech to text), chat (Lumi's conversation and symptom extraction, Claude), save-log (runs the red-flag check), tts (Lumi's ElevenLabs voice), generate-report, aggregate-trends
+- API routes live in server/routes/ with one file per concern: stt (ElevenLabs speech to text), chat (Lumi's conversation and symptom extraction, Claude), save-log (runs the red-flag check), tts (Lumi's ElevenLabs voice), generate-report, aggregate-trends
+- Deploy is Railway running npm run build then npm start. The one server serves dist/ and /api together and respects the PORT env var.
 - Commit style is short and imperative, for example "add streak freeze logic"
 
 ## Team

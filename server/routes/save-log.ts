@@ -1,11 +1,11 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { and, eq, gte, sql } from 'drizzle-orm'
+import { Hono } from 'hono'
 import { z } from 'zod'
-import { db } from '../src/lib/db'
-import { streaks, symptomLogs } from '../src/lib/db/schema'
-import { checkRedFlags } from '../src/lib/redFlags'
-import { SYMPTOM_TYPES } from '../src/lib/symptoms'
-import { requireUserId } from './_lib/auth'
+import { db } from '../../src/lib/db'
+import { streaks, symptomLogs } from '../../src/lib/db/schema'
+import { checkRedFlags } from '../../src/lib/redFlags'
+import { SYMPTOM_TYPES } from '../../src/lib/symptoms'
+import { requireUserId } from '../lib/auth'
 
 const bodySchema = z.object({
   symptomType: z.enum(SYMPTOM_TYPES),
@@ -17,22 +17,14 @@ const bodySchema = z.object({
 
 const RED_FLAG_WINDOW_DAYS = 60
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== 'POST') {
-    res.status(405).json({ error: 'method_not_allowed' })
-    return
-  }
+export const saveLogRoute = new Hono().post('/save-log', async (c) => {
+  const userId = await requireUserId(c.req.header('authorization'))
+  if (!userId) return c.json({ error: 'unauthorised' }, 401)
 
-  const userId = await requireUserId(req)
-  if (!userId) {
-    res.status(401).json({ error: 'unauthorised' })
-    return
-  }
-
-  const parsed = bodySchema.safeParse(req.body)
+  const body = await c.req.json().catch(() => null)
+  const parsed = bodySchema.safeParse(body)
   if (!parsed.success) {
-    res.status(400).json({ error: 'invalid_body', details: parsed.error.flatten() })
-    return
+    return c.json({ error: 'invalid_body', details: parsed.error.flatten() }, 400)
   }
 
   const { symptomType, severity, bristolType, inputMode, note } = parsed.data
@@ -82,7 +74,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       },
     })
 
-  res.status(200).json({
+  return c.json({
     ok: true,
     log: saved,
     redFlag,
@@ -91,4 +83,4 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       currentWeekDays: counts?.currentWeekDays ?? 1,
     },
   })
-}
+})
