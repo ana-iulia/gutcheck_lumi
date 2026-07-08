@@ -1,7 +1,10 @@
 import logging
 import os
+from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator, Field
 from core.rag import LumiRAG
 from repository.symptom_repository import SymptomRepository
@@ -15,6 +18,9 @@ from domain.symptom_log import SymptomLog as SymptomLogDomain
 from domain.user_profile import UserProfile as UserProfileDomain
 
 logger = logging.getLogger(__name__)
+
+BACKEND_DIR = Path(__file__).resolve().parent
+UI_DIST_DIR = (BACKEND_DIR.parent / "ui" / "dist").resolve()
 
 app = FastAPI(title="Lumi API")
 
@@ -267,6 +273,28 @@ def chat(req: ChatRequest):
     except Exception as e:
         logging.exception("Failed to generate chat response: %s", e)
         raise HTTPException(status_code=503, detail="Lumi is unavailable right now. Please try again.")
+
+
+if UI_DIST_DIR.exists():
+    assets_dir = UI_DIST_DIR / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="ui-assets")
+
+    @app.get("/")
+    def serve_root():
+        return FileResponse(UI_DIST_DIR / "index.html")
+
+    @app.get("/{path:path}")
+    def serve_spa(path: str):
+        # Keep API paths handled by API routes only.
+        if path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        requested = (UI_DIST_DIR / path).resolve()
+        if requested.is_file() and str(requested).startswith(str(UI_DIST_DIR)):
+            return FileResponse(requested)
+        return FileResponse(UI_DIST_DIR / "index.html")
+else:
+    logger.warning("UI build not found at %s; only API routes are available.", UI_DIST_DIR)
 
 
 if __name__ == "__main__":
