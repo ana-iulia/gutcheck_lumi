@@ -4,15 +4,15 @@
 
 Colon cancer is rising fastest in people under 50, and its early warning signs are exactly the ones we are too embarrassed to track, mention, or even remember accurately. GutCheck makes bowel-health logging quick, private, and honestly a little charming, then turns your history into a clean report your GP can act on in the first minute of the appointment.
 
-We built GutCheck for the Zoe hackathon. Zoe already understands what goes into your gut. GutCheck watches what your gut says back.
+We built GutCheck for the ZOE hackathon. ZOE already understands what goes into your gut. GutCheck watches what your gut says back.
 
-We are a team of five — designers, engineers and product thinkers — and one of us was a cardiology nurse before moving into design. She has sat with too many patients whose "it's probably nothing" turned out to be something a three-week symptom log would have caught. This app is the tool we wish we could have handed them.
+We are a team of five, designers, engineers and product thinkers, and one of us was a cardiology nurse before moving into design. She has sat with too many patients whose "it's probably nothing" turned out to be something a three-week symptom log would have caught. This app is the tool we wish we could have handed them.
 
 ## What it does
 
 **Log in under 20 seconds, three ways.**
 - **Tap.** A fast grid for the symptoms that matter: blood, changed habits, pain, bloating, fatigue, weight change. Two taps and done.
-- **Snap.** Photograph your food and Zoe's nutrition understanding gives every symptom its dietary context. Stool logging uses a visual Bristol-style grid, no camera required.
+- **Snap.** Photograph your food and ZOE's nutrition understanding gives every symptom its dietary context. Stool logging uses a visual Bristol-style grid, no camera required.
 - **Say.** Tell Lumi, the in-app companion, how you feel in your own words and your own language. Lumi extracts the structured symptoms, confirms with you, and saves.
 
 **See your trends.** Personal patterns over time, plus anonymous aggregate comparisons by age band, so "is this normal?" gets a real answer instead of a 2am search spiral.
@@ -28,7 +28,7 @@ flowchart LR
     A[Create account] --> B[Quick profile]
     B --> C{Daily log}
     C -->|Tap| D[Symptom grid]
-    C -->|Snap| E[Food photo to Zoe]
+    C -->|Snap| E[Food photo to ZOE]
     C -->|Say| F[AI chat or voice]
     D --> G[Personal trends]
     E --> G
@@ -53,7 +53,7 @@ flowchart TB
     end
     subgraph External
         CLAUDE[Claude API]
-        ZOE[Zoe nutrition]
+        ZOE[ZOE nutrition]
         PDF[PDF generation]
     end
     UI --> AUTH
@@ -144,7 +144,7 @@ supabase db push   # apply migrations
 
 ## Stack
 
-React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Supabase (auth, Postgres, Edge Functions), Claude API, Zoe nutrition integration.
+React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Supabase (auth, Postgres, Edge Functions), Claude API, ZOE nutrition integration.
 
 ## Roadmap
 
@@ -152,4 +152,4 @@ Post-MVP: stool photo analysis, full voice agent, more languages, animated Lumi,
 
 ---
 
-Built by the GutCheck team — Kate, Aanya, Veronica, Ana-Iulia and Janelle — Zoe Hackathon, July 8 to 9, 2026.
+Built by the GutCheck team, Kate, Aanya, Veronica, Ana-Iulia and Janelle. ZOE Hackathon, July 8 to 9, 2026.
