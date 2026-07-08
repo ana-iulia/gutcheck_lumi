@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* GutCheck design tokens. Aubergine text, warm sand backgrounds, marigold
+   primary actions, sage positives, soft coral reserved for the red-flag
+   prompt only. One shadow style, rounded corners 14 to 22px. */
+@theme {
+  --color-aubergine: #40303f;
+  --color-aubergine-soft: #6b5a6a;
+  --color-sand: #f6efe6;
+  --color-sand-deep: #eee3d3;
+  --color-marigold: #e59f3c;
+  --color-marigold-deep: #cf8a28;
+  --color-sage: #97ae8d;
+  --color-sage-deep: #7d9673;
+  --color-coral: #e58f7b;
+
+  --radius-control: 0.875rem; /* 14px */
+  --radius-card: 1.375rem; /* 22px */
+
+  --shadow-soft: 0 6px 24px rgb(64 48 63 / 0.08);
+}

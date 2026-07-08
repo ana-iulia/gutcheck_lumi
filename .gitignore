@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# environment: keys never get committed
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel/
+
+# misc
+coverage/
+.DS_Store
+*.log
