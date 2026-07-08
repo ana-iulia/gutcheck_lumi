@@ -1,0 +1,193 @@
+<!-- @dsCard group="Main App" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>GutCheck – Trends: Personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --white:#FFFFFF;--border:#E4DFF0;
+}
+body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:390px;height:844px;display:flex;flex-direction:column}
+
+/* header */
+.header{padding:52px 24px 16px;flex-shrink:0}
+h1{font-size:22px;font-weight:900;margin-bottom:4px}
+.sub{font-size:13px;color:var(--plum-muted);font-weight:500}
+
+/* toggle */
+.tab-toggle{display:flex;background:var(--border);border-radius:12px;padding:3px;margin:0 24px 16px;flex-shrink:0}
+.ttab{flex:1;padding:10px;border-radius:10px;border:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;background:transparent;color:var(--plum-muted)}
+.ttab.active{background:var(--white);color:var(--plum);box-shadow:0 1px 6px rgba(58,36,67,0.1)}
+
+/* scroll */
+.body{flex:1;overflow:hidden;padding:0 24px;display:flex;flex-direction:column;gap:14px}
+
+.card{background:var(--white);border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(58,36,67,0.06)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-title{font-size:12.5px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.2px}
+.range-select{font-size:12px;font-weight:700;color:var(--sage-dark);background:var(--sage-pale);padding:5px 10px;border-radius:99px;border:none;font-family:'Nunito',sans-serif;cursor:pointer}
+
+/* chart placeholder */
+.chart-area{height:100px;position:relative;margin-bottom:8px}
+/* SVG chart drawn inline */
+.chart-svg{width:100%;height:100%}
+
+/* symptom timeline dots row */
+.dot-timeline{display:flex;gap:0;margin-top:4px}
+.tl-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tl-label{font-size:9.5px;color:var(--plum-muted);font-weight:600}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.tl-dot.blood{background:#D4625A}
+.tl-dot.pain{background:var(--marigold)}
+.tl-dot.fatigue{background:var(--sage-light)}
+.tl-dot.bloating{background:#A8CCC5}
+.tl-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--plum-muted)}
+.legend-dot{width:9px;height:9px;border-radius:50%}
+
+/* insight card */
+.insight-card{background:var(--sage-pale);border-radius:14px;padding:14px 16px;border:1px solid rgba(127,182,164,0.25);display:flex;gap:12px;align-items:flex-start}
+.insight-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.insight-text{font-size:14px;line-height:1.55;font-weight:600;color:var(--sage-dark)}
+.insight-sub{font-size:12px;color:var(--sage);margin-top:4px;font-weight:500}
+
+/* frequency table */
+.freq-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.freq-row:last-child{border-bottom:none}
+.freq-emoji{font-size:18px;width:28px;text-align:center;flex-shrink:0}
+.freq-name{font-size:14px;font-weight:600;flex:1}
+.freq-bar-wrap{width:80px;height:7px;background:var(--border);border-radius:99px;overflow:hidden}
+.freq-bar{height:100%;border-radius:99px}
+.freq-count{font-size:12px;font-weight:700;color:var(--plum-muted);width:28px;text-align:right}
+
+/* tab bar */
+.tab-bar{height:80px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:2px}
+.tab-icon-wrap{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.tab.active .tab-icon-wrap{background:var(--sage-pale)}
+.tab-label{font-size:10.5px;font-weight:700;color:var(--plum-muted)}
+.tab.active .tab-label{color:var(--sage-dark)}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="header">
+    <h1>Your trends</h1>
+    <p class="sub">Patterns Lumni has noticed over the last 14 days.</p>
+  </div>
+
+  <!-- Toggle -->
+  <div class="tab-toggle">
+    <button class="ttab active">My patterns</button>
+    <button class="ttab">Community</button>
+  </div>
+
+  <div class="body">
+    <!-- Timeline chart -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Symptom timeline</div>
+        <select class="range-select"><option>Last 14 days</option></select>
+      </div>
+      <div class="chart-area">
+        <svg class="chart-svg" viewBox="0 0 330 100" preserveAspectRatio="none">
+          <!-- Grid lines -->
+          <line x1="0" y1="25" x2="330" y2="25" stroke="#F0EBF8" stroke-width="1"/>
+          <line x1="0" y1="50" x2="330" y2="50" stroke="#F0EBF8" stroke-width="1"/>
+          <line x1="0" y1="75" x2="330" y2="75" stroke="#F0EBF8" stroke-width="1"/>
+          <!-- Bloating line -->
+          <polyline points="0,80 24,75 48,70 72,65 96,72 120,60 144,55 168,60 192,50 216,58 240,52 264,60 288,55 330,50" fill="none" stroke="#AED0C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Pain line -->
+          <polyline points="0,90 24,85 48,80 72,88 96,75 120,70 144,60 168,55 192,65 216,60 240,55 264,50 288,58 330,52" fill="none" stroke="#E8930A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+          <!-- Blood dots -->
+          <circle cx="96" cy="20" r="5" fill="#D4625A"/>
+          <circle cx="264" cy="15" r="5" fill="#D4625A"/>
+          <!-- Area fill bloating -->
+          <path d="M0,80 24,75 48,70 72,65 96,72 120,60 144,55 168,60 192,50 216,58 240,52 264,60 288,55 330,50 L330,100 L0,100Z" fill="#AED0C8" opacity="0.15"/>
+        </svg>
+      </div>
+      <div class="tl-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#AED0C8"></div>Bloating</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E8930A"></div>Pain</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#D4625A"></div>Blood</div>
+      </div>
+    </div>
+
+    <!-- Lumni insight -->
+    <div class="insight-card">
+      <div class="insight-icon">🌿</div>
+      <div>
+        <div class="insight-text">Blood showed up on 2 days in the last 14. Worth a mention next time you see your GP.</div>
+        <div class="insight-sub">Your report captures this automatically, so you will not forget.</div>
+      </div>
+    </div>
+
+    <!-- Frequency breakdown -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">How often things showed up</div>
+      </div>
+      <div class="freq-row">
+        <div class="freq-emoji">💨</div>
+        <div class="freq-name">Bloating</div>
+        <div class="freq-bar-wrap"><div class="freq-bar" style="width:75%;background:var(--sage-light)"></div></div>
+        <div class="freq-count">9 days</div>
+      </div>
+      <div class="freq-row">
+        <div class="freq-emoji">😖</div>
+        <div class="freq-name">Pain</div>
+        <div class="freq-bar-wrap"><div class="freq-bar" style="width:55%;background:var(--marigold)"></div></div>
+        <div class="freq-count">7 days</div>
+      </div>
+      <div class="freq-row">
+        <div class="freq-emoji">😴</div>
+        <div class="freq-name">Fatigue</div>
+        <div class="freq-bar-wrap"><div class="freq-bar" style="width:35%;background:#A8CCC5"></div></div>
+        <div class="freq-count">4 days</div>
+      </div>
+      <div class="freq-row">
+        <div class="freq-emoji">🩸</div>
+        <div class="freq-name">Blood</div>
+        <div class="freq-bar-wrap"><div class="freq-bar" style="width:15%;background:#D4625A"></div></div>
+        <div class="freq-count">2 days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H14v-5h-4v5H4a1 1 0 01-1-1V9.5z" stroke="#8A7595" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
+      <span class="tab-label">Home</span>
+    </div>
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 4v14M4 11h14" stroke="#8A7595" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="tab-label">Log</span>
+    </div>
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 5.5a2.5 2.5 0 012.5-2.5h9A2.5 2.5 0 0118 5.5v6A2.5 2.5 0 0115.5 14H10l-3.5 3V14H6.5A2.5 2.5 0 014 11.5v-6z" stroke="#8A7595" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <span class="tab-label">Chat</span>
+    </div>
+    <div class="tab active">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polyline points="3,16 8,10 12,13 17,6 21,9" stroke="#0F6B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <span class="tab-label" style="color:var(--sage-dark)">Trends</span>
+    </div>
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 2h10a2 2 0 012 2v15l-3.5-2L11 19l-3.5 2L4 19V4a2 2 0 012-2z" stroke="#8A7595" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
+      <span class="tab-label">Report</span>
+    </div>
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" stroke="#8A7595" stroke-width="1.8" fill="none"/><path d="M3 19c0-4 3.6-7 8-7s8 3 8 7" stroke="#8A7595" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div>
+      <span class="tab-label">Account</span>
+    </div>
+  </div>
+</div>
+<script src="assets/app.js"></script></body>
+</html>
