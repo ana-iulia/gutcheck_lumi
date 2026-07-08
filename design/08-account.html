@@ -3,21 +3,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GutCheck – Account</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
   --white:#FFFFFF;--border:#E4DFF0;
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
-.screen{width:390px;height:844px;display:flex;flex-direction:column;position:relative}
+body{width:100%;height:100dvh;overflow:hidden;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;position:relative}
 
 /* header */
-.header{padding:52px 24px 16px;background:var(--sage-pale);flex-shrink:0}
+.header{padding:clamp(24px,4vh,40px) clamp(24px,6vw,36px) 16px;background:var(--sage-pale);flex-shrink:0}
 .header-row{display:flex;align-items:center;gap:14px}
 .profile-pic{width:60px;height:60px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:3px solid white}
 .profile-info{}
@@ -26,7 +26,7 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 .profile-badge{display:inline-block;background:var(--sage);color:white;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:5px;letter-spacing:0.2px}
 
 /* scroll */
-.scroll{flex:1;overflow:hidden;padding:16px 24px;display:flex;flex-direction:column;gap:14px}
+.scroll{flex:1;overflow-y:auto;padding:16px clamp(24px,6vw,36px);display:flex;flex-direction:column;gap:14px}
 
 .card{background:var(--white);border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(58,36,67,0.06)}
 .card-title{font-size:12.5px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.2px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
@@ -50,7 +50,7 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 .plant-big{font-size:48px;line-height:1}
 .streak-nums{display:flex;gap:20px}
 .streak-stat{text-align:center}
-.stat-num{font-size:26px;font-weight:900;color:var(--sage-dark);line-height:1}
+.stat-num{font-size:clamp(20px,6vw,26px);font-weight:900;color:var(--sage-dark);line-height:1}
 .stat-label{font-size:10px;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:0.3px;margin-top:2px}
 .week-pips{display:flex;gap:6px;margin-top:2px}
 .pip{width:36px;height:8px;border-radius:99px;background:var(--border)}
@@ -77,7 +77,7 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 .edu-arrow{margin-left:auto;color:var(--plum-muted)}
 
 /* tab bar */
-.tab-bar{height:80px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
+.tab-bar{height:clamp(60px,9vh,80px);background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:2px}
 .tab-icon-wrap{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:10px}
 .tab.active .tab-icon-wrap{background:var(--sage-pale)}

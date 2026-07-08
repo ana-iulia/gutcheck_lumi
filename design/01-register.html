@@ -3,18 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GutCheck – Register</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
   --sand:#EDE8DC;--white:#FFFFFF;--border:#E4DFF0;--card-shadow:0 2px 12px rgba(58,36,67,0.07);
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum);position:relative}
-.screen{width:390px;height:844px;display:flex;flex-direction:column;overflow:hidden}
+body{width:100%;min-height:100dvh;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;min-height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;overflow:hidden}
 
 /* hero */
 .hero{height:220px;background:var(--sage-pale);border-radius:0 0 36px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
@@ -24,7 +24,7 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 .hero-sub{font-size:13px;color:var(--sage);font-weight:600;letter-spacing:0.2px}
 
 /* body */
-.body{flex:1;padding:28px 28px 0;display:flex;flex-direction:column;overflow:hidden}
+.body{flex:1;padding:clamp(24px,6vw,36px) clamp(24px,6vw,36px) 0;display:flex;flex-direction:column;overflow-y:auto}
 h1{font-size:22px;font-weight:800;margin-bottom:4px}
 .sub{font-size:13.5px;color:var(--plum-muted);margin-bottom:24px;line-height:1.5}
 .field{margin-bottom:14px}

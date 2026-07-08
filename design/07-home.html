@@ -3,27 +3,27 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GutCheck – Home</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
-  --sand:#EDE8DC;--white:#FFFFFF;--border:#E4DFF0;--tab-h:80px;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
+  --sand:#EDE8DC;--white:#FFFFFF;--border:#E4DFF0;--tab-h:clamp(60px,9vh,80px);
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
-.screen{width:390px;height:844px;display:flex;flex-direction:column;position:relative}
+body{width:100%;height:100dvh;overflow:hidden;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;position:relative}
 
 /* top bar */
-.topbar{padding:52px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0}
+.topbar{padding:clamp(24px,4vh,40px) clamp(24px,6vw,36px) 0;display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0}
 .greeting-small{font-size:13px;font-weight:600;color:var(--plum-muted);margin-bottom:2px}
 .greeting-big{font-size:22px;font-weight:900}
 .avatar{width:44px;height:44px;border-radius:50%;background:var(--sage-pale);border:2px solid var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:18px}
 
 /* scroll body */
-.body{flex:1;overflow:hidden;padding:20px 24px 0}
+.body{flex:1;overflow-y:auto;padding:20px clamp(24px,6vw,36px) 0}
 
 /* streak banner */
 .streak-banner{background:linear-gradient(135deg,var(--sage-pale),#D0EBE6);border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:16px;border:1px solid rgba(127,182,164,0.25)}
@@ -75,7 +75,7 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 .tab-icon-wrap{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:10px}
 .tab.active .tab-icon-wrap{background:var(--sage-pale)}
 .tab-center{position:relative;top:-20px}
-.tab-center-btn{width:56px;height:56px;border-radius:50%;background:var(--marigold);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(232,147,10,0.4)}
+.tab-center-btn{width:56px;height:56px;border-radius:50%;background:var(--marigold);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(15,107,92,0.4)}
 </style>
 </head>
 <body>
@@ -112,7 +112,7 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
         <div class="status-icon">📋</div>
         <div class="status-text-wrap">
           <div class="status-headline">Nothing logged yet today</div>
-          <div class="status-sub">Under 20 seconds, and Gus is right here with you.</div>
+          <div class="status-sub">Tap your symptoms. Snap your food. Tell Lumi how your gut is feeling today.</div>
         </div>
       </div>
       <button class="log-now-btn">

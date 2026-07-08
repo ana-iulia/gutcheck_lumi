@@ -3,24 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GutCheck – Log: Grid Mode</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
   --white:#FFFFFF;--border:#E4DFF0;
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
-.screen{width:390px;height:844px;display:flex;flex-direction:column}
+body{width:100%;height:100dvh;overflow:hidden;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column}
 
 /* header */
-.header{padding:52px 24px 16px;flex-shrink:0}
+.header{padding:clamp(24px,4vh,40px) clamp(24px,6vw,36px) 16px;flex-shrink:0}
 .header-row{display:flex;align-items:center;justify-content:space-between}
 .back-btn{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--plum-muted);text-decoration:none;cursor:pointer}
-h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
+h1{font-size:clamp(17px,5vw,22px);font-weight:900;margin-top:10px;margin-bottom:4px}
 .date-label{font-size:13px;color:var(--plum-muted);font-weight:600}
 
 /* mode toggle */
@@ -29,7 +29,7 @@ h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
 .mode-btn.active{background:var(--white);color:var(--plum);box-shadow:0 1px 6px rgba(58,36,67,0.1)}
 
 /* scroll */
-.body{flex:1;overflow:hidden;padding:0 24px}
+.body{flex:1;overflow-y:auto;padding:0 clamp(24px,6vw,36px)}
 
 /* section */
 .section-label{font-size:12px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:10px;margin-top:4px}
@@ -63,14 +63,14 @@ h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
 
 /* save bar */
 .save-bar{padding:16px 24px 32px;background:var(--cream);flex-shrink:0}
-.save-btn{width:100%;padding:16px;background:var(--marigold);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(232,147,10,0.3)}
+.save-btn{width:100%;padding:16px;background:var(--marigold);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(15,107,92,0.3)}
 .save-note{text-align:center;font-size:12px;color:var(--plum-muted);margin-top:8px;font-weight:500}
 
 /* floating gus */
 .gus-float{position:absolute;bottom:120px;right:20px;width:50px;height:50px}
 
 /* tab bar */
-.tab-bar{height:80px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
+.tab-bar{height:clamp(60px,9vh,80px);background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:2px}
 .tab-icon-wrap{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:10px}
 .tab.active .tab-icon-wrap{background:var(--sage-pale)}
@@ -100,7 +100,7 @@ h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
     </button>
     <button class="mode-btn">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-      Chat with Gus
+      Chat with Lumi
     </button>
   </div>
 
@@ -163,7 +163,7 @@ h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4.5 4.5L15 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Save today's log
     </button>
-    <div class="save-note">Gus will confirm before saving anything.</div>
+    <div class="save-note">Lumi will confirm before saving anything.</div>
   </div>
 
   <!-- Tab bar -->

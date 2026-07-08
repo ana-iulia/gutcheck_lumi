@@ -3,22 +3,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GutCheck – How it Works</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
   --sand:#EDE8DC;--white:#FFFFFF;--border:#E4DFF0;
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
-.screen{width:390px;height:844px;display:flex;flex-direction:column;position:relative}
+body{width:100%;min-height:100dvh;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;min-height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;position:relative}
 
 /* top nav */
 .topnav{padding:52px 28px 0;display:flex;justify-content:flex-end}
-.skip-lnk{font-size:14px;font-weight:600;color:var(--plum-muted);text-decoration:none}
 
 /* slide area — slide 1 visible */
 .slides{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 36px}
@@ -33,8 +32,8 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 .dot.active{width:28px;border-radius:99px;background:var(--sage-dark)}
 
 /* cta */
-.cta{padding:0 28px 48px;display:flex;flex-direction:column;gap:10px}
-.btn-primary{width:100%;padding:17px;background:var(--marigold);color:var(--white);border:none;border-radius:18px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px rgba(232,147,10,0.3)}
+.cta{padding:0 clamp(24px,6vw,36px) clamp(24px,4vh,40px);display:flex;flex-direction:column;gap:10px}
+.btn-primary{width:100%;padding:17px;background:var(--marigold);color:var(--white);border:none;border-radius:18px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px rgba(15,107,92,0.3)}
 .prev-next{display:flex;gap:10px}
 .btn-outline{flex:1;padding:14px;background:var(--white);color:var(--plum);border:1.5px solid var(--border);border-radius:16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn-outline.next{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
@@ -43,7 +42,6 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 <body>
 <div class="screen">
   <div class="topnav">
-    <a href="#" class="skip-lnk">Skip</a>
   </div>
 
   <div class="slides">
@@ -78,7 +76,7 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 
     <div class="slide-label">Step 1</div>
     <div class="slide-title">Check in with yourself in under 20 seconds</div>
-    <div class="slide-body">Tap the symptom grid, have a quick chat with Gus, or snap your food. One check-in, no typing needed, and you are done.</div>
+    <div class="slide-body">Tap your symptoms. Snap your food. Tell Lumi how your gut is feeling today.</div>
 
     <div class="dots-row">
       <div class="dot active"></div>
@@ -105,7 +103,6 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
   </div>
 </div>
 <script>
-document.querySelector('.skip-lnk').href = '07-home.html';
 var outlines = document.querySelectorAll('.btn-outline');
 outlines[0].addEventListener('click', function() { location.href = '05-meet-gus.html'; }); // Previous
 outlines[1].addEventListener('click', function() { location.href = '07-home.html'; });     // Next
