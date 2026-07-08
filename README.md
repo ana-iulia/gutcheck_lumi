@@ -46,30 +46,30 @@ flowchart TB
         UI[Screens: Log, Trends, Report]
         SEC[Secure storage for tokens]
     end
-    subgraph Railway [Railway Node server]
-        FE[Static frontend from dist/]
-        API[API routes under /api]
+    subgraph Render [Render, one FastAPI service]
+        FE[Built ui/ served as static]
+        API[FastAPI routes under /api]
     end
     subgraph Supabase [Supabase, team account]
         AUTH[Auth]
         DB[(Postgres, RLS plus per-user filters)]
     end
     subgraph External
-        CLAUDE[Claude API]
-        EL[ElevenLabs voice]
+        OPENAI[OpenAI via LangChain]
+        EL[ElevenLabs speech to text]
         ZOE[ZOE nutrition]
         PDF[PDF generation]
     end
     UI --> AUTH
     UI --> API
     API --> DB
-    API --> CLAUDE
+    API --> OPENAI
     API --> EL
     API --> ZOE
     API --> PDF
 ```
 
-The Claude and ElevenLabs API keys never touch the client. All AI and voice calls route through the server, every database query is filtered by the signed-in user's id, and row-level security is enabled on every table, because gut data deserves bank-grade privacy.
+The OpenAI and ElevenLabs API keys never touch the client. All AI and voice calls route through the FastAPI backend, every database query is filtered by the signed-in user's id, and row-level security is enabled on every table, because gut data deserves bank-grade privacy.
 
 ## How a spoken log becomes structured data
 
@@ -77,20 +77,20 @@ The Claude and ElevenLabs API keys never touch the client. All AI and voice call
 sequenceDiagram
     participant U as User
     participant App
-    participant API as API route
+    participant API as FastAPI
     participant EL as ElevenLabs
-    participant C as Claude
-    U->>App: "Stomach's been off since Tuesday, saw some blood today"
+    participant AI as OpenAI
+    U->>App: speaks in their own language
     App->>API: voice clip
-    API->>EL: speech to text
+    API->>EL: speech to text, any language
     EL-->>API: transcript
-    API->>C: extract structured symptoms
-    C-->>API: blood_in_stool, abdominal_discomfort, onset 3 days
+    API->>AI: extract structured symptoms
+    AI-->>API: blood_in_stool, abdominal_discomfort, onset 3 days
     API-->>App: proposed log entry
-    App->>U: Lumi confirms aloud, ElevenLabs voice
+    App->>U: confirm before saving
     U->>App: confirmed
     App->>API: save entry
-    Note over App,API: red-flag check runs on save
+    Note over App,API: red-flag check runs on save, GP report renders in English
 ```
 
 ## Data model
@@ -139,22 +139,21 @@ git clone https://github.com/janelletam-dev/gutcheck.git
 git clone git@github.com:janelletam-dev/gutcheck.git
 
 cd gutcheck
-npm install
-cp .env.example .env   # add your keys: Supabase, Claude, ElevenLabs
-npm run dev            # frontend
-npm run dev:api        # API server, in a second terminal
+
+# frontend
+cd ui && npm install && npm run dev
+
+# backend, in a second terminal
+cp .env.example backend/.env   # add your keys: OpenAI, ElevenLabs, Supabase
+pip install -r backend/requirements.txt
+cd backend && uvicorn main:app --reload --port 8000
 ```
 
-```bash
-npm run build      # production build
-npm start          # what Railway runs: one server for dist/ and /api
-npx cap sync       # sync to native shells
-npm run db:push    # apply Drizzle migrations to Supabase Postgres
-```
+Deploys on Render from render.yaml: one web service builds ui/ and serves it from FastAPI.
 
 ## Stack
 
-React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Hono on Railway, Supabase (Auth and Postgres) with Drizzle, Claude API, ElevenLabs voice, ZOE nutrition integration.
+React with Vite and TypeScript (ui/), FastAPI with LangChain and OpenAI (backend/), ElevenLabs multilingual speech to text, Supabase (Auth and Postgres), Render deploy, ZOE nutrition integration.
 
 ## Roadmap
 

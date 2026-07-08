@@ -26,7 +26,7 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 - **a) Symptom log with three input modes:**
   - **Tap** opens the symptom grid: blood, changed bowel habit, pain, bloating, fatigue, weight change, with a Bristol-style visual stool picker. The wider set (nausea, vomiting, appetite loss, mucus) plus an Other option with optional free text sits behind a "More symptoms" reveal, so no symptom is ever unloggable and the primary grid stays calm.
   - **Snap** takes a food photo with ZOE-style nutrition context. Mock the recognition for the hackathon and label it clearly as simulated. Poop logging is grid-based and visual only for MVP. Stool photos are post-MVP.
-  - **Say** opens the AI voice agent and chatbot (Lumi). The user speaks or types in their own language. Claude is Lumi's brain: it holds the conversation, does the thinking, and extracts structured symptoms. ElevenLabs is Lumi's ears and voice: speech to text on the way in, Lumi's spoken replies on the way out. The app always confirms with the user before saving.
+  - **Say** opens the AI chatbot (Lumi). The user speaks or types in their own language. ElevenLabs is Lumi's ears: multilingual speech to text on the way in. OpenAI via LangChain in backend/ is Lumi's brain: it holds the conversation and extracts structured symptoms, and the GP report always comes out in English whatever language the user spoke. The app always confirms with the user before saving. This is the demo moment: speak in your own language, hand your GP an English report.
 - **b) Trends:**
   - Personal: a symptom timeline over days and weeks
   - Together (global): anonymous aggregate comparison, filterable by age band
@@ -47,19 +47,19 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 
 ## Stack
 
-React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, a Hono Node server deployed on Railway, Supabase (Auth and Postgres, on the team account) with Drizzle ORM, Claude API, ElevenLabs API for voice.
+Frontend: React + Vite + TypeScript in ui/. Backend: FastAPI (Python) in backend/ with LangChain and OpenAI as Lumi's brain, plus ElevenLabs for multilingual speech to text. Supabase (Auth and Postgres, on the team account). Deploy: Render via render.yaml, one web service that builds ui/ and serves it from FastAPI.
 
 ## Architecture rules (non-negotiable)
 
-1. **The Claude and ElevenLabs API keys never touch the client.** All AI and voice calls go through the Node server in server/. The Supabase service role key is server-side only too.
-2. **Per-user isolation on every query.** Every table carries a user_id column. Every API route resolves the user id from the Supabase Auth token and every read and write filters by it. No query ships without a user filter. RLS is enabled on every table as defense in depth (supabase/rls.sql), and the client never talks to the tables directly, only to the /api routes. Aggregate queries run through a dedicated endpoint that returns only anonymised counts, never rows.
-3. Supabase Auth manages sessions. On native shells tokens live in Capacitor Secure Storage, never localStorage.
-4. The red-flag check runs server-side on every symptom save, inside the save endpoint. It is never client-only.
+1. **The OpenAI and ElevenLabs API keys never touch the client.** All AI and voice calls go through the FastAPI backend. Keys live in Render env vars and gitignored .env files only.
+2. **Per-user isolation on every query.** Every route must derive the user id from a verified Supabase Auth token and filter every read and write by it. No query ships without a user filter. Aggregate queries return only anonymised counts, never rows. KNOWN GAP (2026-07-08): the current API trusts a client-supplied user_id and ui/ sends no auth header, so any user can read any user's data. Fix before demo. RLS enable script for defense in depth: supabase/rls.sql.
+3. Supabase Auth manages sessions.
+4. The red-flag check runs server-side on every symptom save. It is never client-only. KNOWN GAP (2026-07-08): not yet implemented in backend/. The tested reference implementation with 13 tests lives in git history at commit 3c109f7, src/lib/redFlags.ts. Port it.
 5. The .env file is gitignored. Never commit keys.
 
 ## Data model
 
-Every table carries user_id. It is never optional.
+Source of truth is the team Supabase project; backend/repository/ is the only access layer. Every table carries user_id. It is never optional.
 
 - profiles: age, sex, demographic, smoker, weight, language, family_history (nullable), nhs_gp (nullable), emergency_contact (nullable)
 - symptom_logs: symptom_type (core grid plus nausea, vomiting, appetite_loss, mucus_in_stool, other), severity, bristol_type (nullable), input_mode (tap, snap, or say), note (nullable free text for Other and Say detail), logged_at
@@ -81,7 +81,7 @@ The user is often embarrassed and may have been dismissed by a doctor before. Ev
 8. **Consistent visual language.** Aubergine for text, warm sand backgrounds, marigold for primary actions, sage for positive states, soft coral reserved exclusively for the red-flag prompt. Rounded corners (14 to 22px), one shadow style.
 9. **Accessibility is not optional.** Visible focus states, aria-pressed on all toggles, colour is never the only signal, text contrast meets WCAG AA.
 10. **Privacy is visible.** The quick-hide control and the "no name, no account needed to browse" reassurance appear where users would naturally worry.
-11. **One mobile layout everywhere.** GutCheck is a mobile app delivered through the browser. Every screen is designed at mobile width only. On larger screens the whole app renders inside the centred mobile frame component (max width 430px) on the deep sand backdrop. There are no desktop layouts, no responsive breakpoints inside the frame, and no interaction may depend on hover. All screens render inside the shared MobileFrame component, never outside it.
+11. **One mobile layout everywhere.** GutCheck is a mobile app delivered through the browser. Every screen is designed at mobile width only. On larger screens the whole app renders inside a centred mobile frame (max width 430px). There are no desktop layouts, no responsive breakpoints inside the frame, and no interaction may depend on hover. Every screen in ui/ renders inside the shared mobile frame wrapper, never outside it.
 
 ## Interaction patterns (flow decisions, not visual design)
 
@@ -171,11 +171,10 @@ The prompt is calm, appears once per episode, and never names a condition.
 
 ## Conventions
 
-- TypeScript strict mode with no use of any
-- Components stay small and flat: src/screens/, src/components/, src/lib/ (db client, supabase auth client, i18n, claude and elevenlabs helpers)
-- Tailwind v4 utility classes with design tokens defined in the @theme block in src/index.css (the aubergine, sand, and marigold palette)
-- API routes live in server/routes/ with one file per concern: stt (ElevenLabs speech to text), chat (Lumi's conversation and symptom extraction, Claude), save-log (runs the red-flag check), tts (Lumi's ElevenLabs voice), generate-report, aggregate-trends
-- Deploy is Railway running npm run build then npm start. The one server serves dist/ and /api together and respects the PORT env var.
+- Repo layout: ui/ is the React app (Vite). backend/ is the FastAPI service: main.py (routes), services/ (pattern_detective, doctor_summary, citizen_science, gamification, home_greeting), repository/ (Supabase access), domain/ (models), core/ (RAG), analysis/.
+- The root TypeScript scaffold (src/, server/, Drizzle) was retired on 2026-07-08 when the team converged on ui/ plus backend/. It lives in git history at commit 3c109f7 and earlier.
+- Deploy is Render via render.yaml: one web service builds ui/, then uvicorn serves the API and the built UI together.
+- Do not commit __pycache__, .pyc files, .vscode, or any .env.
 - Commit style is short and imperative, for example "add streak freeze logic"
 
 ## Team

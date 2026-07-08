@@ -12,6 +12,15 @@ dist/
 # vercel
 .vercel/
 
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors
+.vscode/
+
 # misc
 coverage/
 .DS_Store
