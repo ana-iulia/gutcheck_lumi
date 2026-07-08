@@ -11,19 +11,12 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core'
+import { SYMPTOM_TYPES } from '../symptoms'
 
 // Every table carries user_id (the Clerk user id). It is never optional.
 // Every query in api/ filters by it. No exceptions.
 
-export const symptomTypeEnum = pgEnum('symptom_type', [
-  'blood',
-  'changed_bowel_habit',
-  'pain',
-  'bloating',
-  'fatigue',
-  'weight_change',
-  'dark_stool',
-])
+export const symptomTypeEnum = pgEnum('symptom_type', SYMPTOM_TYPES)
 
 export const severityEnum = pgEnum('severity', ['mild', 'moderate', 'severe'])
 
@@ -53,6 +46,8 @@ export const symptomLogs = pgTable(
     severity: severityEnum('severity'),
     bristolType: integer('bristol_type'),
     inputMode: inputModeEnum('input_mode').notNull(),
+    // Free text for the Other option and for detail from the Say flow.
+    note: text('note'),
     loggedAt: timestamp('logged_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index('symptom_logs_user_logged_idx').on(table.userId, table.loggedAt)],

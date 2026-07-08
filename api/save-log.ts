@@ -4,21 +4,15 @@ import { z } from 'zod'
 import { db } from '../src/lib/db'
 import { streaks, symptomLogs } from '../src/lib/db/schema'
 import { checkRedFlags } from '../src/lib/redFlags'
+import { SYMPTOM_TYPES } from '../src/lib/symptoms'
 import { requireUserId } from './_lib/auth'
 
 const bodySchema = z.object({
-  symptomType: z.enum([
-    'blood',
-    'changed_bowel_habit',
-    'pain',
-    'bloating',
-    'fatigue',
-    'weight_change',
-    'dark_stool',
-  ]),
+  symptomType: z.enum(SYMPTOM_TYPES),
   severity: z.enum(['mild', 'moderate', 'severe']).optional(),
   bristolType: z.number().int().min(1).max(7).optional(),
   inputMode: z.enum(['tap', 'snap', 'say']),
+  note: z.string().trim().min(1).max(500).optional(),
 })
 
 const RED_FLAG_WINDOW_DAYS = 60
@@ -41,13 +35,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return
   }
 
-  const { symptomType, severity, bristolType, inputMode } = parsed.data
+  const { symptomType, severity, bristolType, inputMode, note } = parsed.data
   const now = new Date()
 
   // 1. Save the log. Every write carries the user id.
   const [saved] = await db
     .insert(symptomLogs)
-    .values({ userId, symptomType, severity, bristolType, inputMode, loggedAt: now })
+    .values({ userId, symptomType, severity, bristolType, inputMode, note, loggedAt: now })
     .returning({ id: symptomLogs.id, loggedAt: symptomLogs.loggedAt })
 
   // 2. Red-flag check, server-side on every save. The rules need the

@@ -72,4 +72,15 @@ describe('checkRedFlags', () => {
     const result = checkRedFlags(logs, NOW)
     expect(result.reasons).toEqual(expect.arrayContaining(['blood_recurrent', 'dark_stool']))
   })
+
+  it('stays quiet for the wider symptom set and other', () => {
+    const logs = [
+      log('nausea', 1),
+      log('vomiting', 2),
+      log('appetite_loss', 3),
+      log('mucus_in_stool', 4),
+      log('other', 5),
+    ]
+    expect(checkRedFlags(logs, NOW).triggered).toBe(false)
+  })
 })

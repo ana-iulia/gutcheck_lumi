@@ -24,7 +24,7 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 
 ### 2. Core features
 - **a) Symptom log with three input modes:**
-  - **Tap** opens the symptom grid: blood, changed bowel habit, pain, bloating, fatigue, weight change, with a Bristol-style visual stool picker
+  - **Tap** opens the symptom grid: blood, changed bowel habit, pain, bloating, fatigue, weight change, with a Bristol-style visual stool picker. The wider set (nausea, vomiting, appetite loss, mucus) plus an Other option with optional free text sits behind a "More symptoms" reveal, so no symptom is ever unloggable and the primary grid stays calm.
   - **Snap** takes a food photo with ZOE-style nutrition context. Mock the recognition for the hackathon and label it clearly as simulated. Poop logging is grid-based and visual only for MVP. Stool photos are post-MVP.
   - **Say** opens the AI voice agent and chatbot (Lumi). The user speaks or types in their own language. Claude is Lumi's brain: it holds the conversation, does the thinking, and extracts structured symptoms. ElevenLabs is Lumi's ears and voice: speech to text on the way in, Lumi's spoken replies on the way out. The app always confirms with the user before saving.
 - **b) Trends:**
@@ -62,7 +62,7 @@ React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Vercel ser
 Every table carries user_id. It is never optional.
 
 - profiles: age, sex, demographic, smoker, weight, language, family_history (nullable), nhs_gp (nullable), emergency_contact (nullable)
-- symptom_logs: symptom_type, severity, input_mode (tap, snap, or say), logged_at
+- symptom_logs: symptom_type (core grid plus nausea, vomiting, appetite_loss, mucus_in_stool, other), severity, bristol_type (nullable), input_mode (tap, snap, or say), note (nullable free text for Other and Say detail), logged_at
 - food_logs: food_label, nutrition_context (jsonb), logged_at
 - reports: period (daterange), language, pdf_path
 - streaks: current_week_days, lifetime_days, last_logged_at (see the Gamification spec)

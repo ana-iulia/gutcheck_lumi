@@ -18,14 +18,9 @@
 // - Once-per-episode suppression of the prompt is handled by the caller,
 //   not here. This function reports the clinical pattern only.
 
-export type SymptomType =
-  | 'blood'
-  | 'changed_bowel_habit'
-  | 'pain'
-  | 'bloating'
-  | 'fatigue'
-  | 'weight_change'
-  | 'dark_stool'
+import type { SymptomType } from './symptoms'
+
+export type { SymptomType }
 
 export interface RedFlagLog {
   symptomType: SymptomType
