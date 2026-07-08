@@ -17,7 +17,7 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 ## MVP scope (from team planning session)
 
 ### 1. Onboarding
-- a) Create account with email and password (Supabase Auth)
+- a) Create account with email and password (Clerk)
 - b) Mandatory profile: age, demographic, sex, smoker or non-smoker, weight
 - c) Optional profile: family history, NHS GP practice, emergency contact
 - Language dropdown at onboarding. The choice persists to the profile and drives all UI copy.
@@ -26,7 +26,7 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 - **a) Symptom log with three input modes:**
   - **Tap** opens the symptom grid: blood, changed bowel habit, pain, bloating, fatigue, weight change, with a Bristol-style visual stool picker
   - **Snap** takes a food photo with ZOE-style nutrition context. Mock the recognition for the hackathon and label it clearly as simulated. Poop logging is grid-based and visual only for MVP. Stool photos are post-MVP.
-  - **Say** opens the AI voice agent and chatbot (Lumi). The user speaks or types in their own language, Claude extracts structured symptoms, and the app confirms with the user before saving.
+  - **Say** opens the AI voice agent and chatbot (Lumi). The user speaks or types in their own language. Claude is Lumi's brain: it holds the conversation, does the thinking, and extracts structured symptoms. ElevenLabs is Lumi's ears and voice: speech to text on the way in, Lumi's spoken replies on the way out. The app always confirms with the user before saving.
 - **b) Trends:**
   - Personal: a symptom timeline over days and weeks
   - Together (global): anonymous aggregate comparison, filterable by age band
@@ -47,17 +47,19 @@ GutCheck is a private bowel-health symptom tracker built for the ZOE Women in Te
 
 ## Stack
 
-React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Supabase (Auth, Postgres, Edge Functions), Claude API.
+React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Vercel serverless functions, Neon Postgres with Drizzle ORM, Clerk auth, Claude API, ElevenLabs API for voice.
 
 ## Architecture rules (non-negotiable)
 
-1. **The Claude API key never touches the client.** All AI calls go through Supabase Edge Functions.
-2. **Row-level security on every table** from the first migration. Users can only read and write their own rows. Aggregate queries run through a security-definer function or a dedicated Edge Function that returns only anonymised counts.
-3. Auth tokens live in secure storage (Capacitor Secure Storage on native, never localStorage).
-4. The red-flag check runs server-side on every symptom save through an Edge Function. It is never client-only.
+1. **The Claude and ElevenLabs API keys never touch the client.** All AI and voice calls go through Vercel serverless functions in api/.
+2. **Per-user isolation on every query.** Every table carries a user_id column. Every API route resolves the user id from the Clerk session and every read and write filters by it. No query ships without a user filter. Aggregate queries run through a dedicated endpoint that returns only anonymised counts, never rows.
+3. Clerk manages sessions. On native shells tokens live in Capacitor Secure Storage, never localStorage.
+4. The red-flag check runs server-side on every symptom save, inside the save endpoint. It is never client-only.
 5. The .env file is gitignored. Never commit keys.
 
 ## Data model
+
+Every table carries user_id. It is never optional.
 
 - profiles: age, sex, demographic, smoker, weight, language, family_history (nullable), nhs_gp (nullable), emergency_contact (nullable)
 - symptom_logs: symptom_type, severity, input_mode (tap, snap, or say), logged_at
@@ -162,9 +164,9 @@ The prompt is calm, appears once per episode, and never names a condition.
 ## Conventions
 
 - TypeScript strict mode with no use of any
-- Components stay small and flat: src/screens/, src/components/, src/lib/ (supabase client, i18n, claude helpers)
-- Tailwind utility classes with design tokens in tailwind.config (the aubergine, sand, and marigold palette)
-- Edge Functions live in supabase/functions/ with one per concern: extract-symptoms, red-flag-check, generate-report, aggregate-trends
+- Components stay small and flat: src/screens/, src/components/, src/lib/ (db client, i18n, claude and elevenlabs helpers)
+- Tailwind v4 utility classes with design tokens defined in the @theme block in src/index.css (the aubergine, sand, and marigold palette)
+- Serverless functions live in api/ with one per concern: stt (ElevenLabs speech to text), chat (Lumi's conversation and symptom extraction, Claude), save-log (runs the red-flag check), tts (Lumi's ElevenLabs voice), generate-report, aggregate-trends
 - Commit style is short and imperative, for example "add streak freeze logic"
 
 ## Team

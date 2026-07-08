@@ -44,27 +44,32 @@ flowchart LR
 flowchart TB
     subgraph Client [React 19 + Capacitor]
         UI[Screens: Log, Trends, Report]
-        SEC[Secure Storage for tokens]
+        SEC[Secure storage for tokens]
     end
-    subgraph Supabase
-        AUTH[Auth]
-        DB[(Postgres with RLS on every table)]
-        EF[Edge Functions]
+    subgraph Vercel
+        FE[Static frontend]
+        API[Serverless functions in api/]
+    end
+    subgraph Data
+        CLERK[Clerk auth]
+        DB[(Neon Postgres, every query filtered by user)]
     end
     subgraph External
         CLAUDE[Claude API]
+        EL[ElevenLabs voice]
         ZOE[ZOE nutrition]
         PDF[PDF generation]
     end
-    UI --> AUTH
-    UI --> DB
-    UI --> EF
-    EF --> CLAUDE
-    EF --> ZOE
-    EF --> PDF
+    UI --> CLERK
+    UI --> API
+    API --> DB
+    API --> CLAUDE
+    API --> EL
+    API --> ZOE
+    API --> PDF
 ```
 
-The Claude API key never touches the client. All AI calls route through Edge Functions, and every table carries row-level security from the first migration, because gut data deserves bank-grade privacy.
+The Claude and ElevenLabs API keys never touch the client. All AI and voice calls route through serverless functions, and every database query is filtered by the signed-in user's id, because gut data deserves bank-grade privacy.
 
 ## How a spoken log becomes structured data
 
@@ -72,17 +77,20 @@ The Claude API key never touches the client. All AI calls route through Edge Fun
 sequenceDiagram
     participant U as User
     participant App
-    participant EF as Edge Function
+    participant API as Serverless function
+    participant EL as ElevenLabs
     participant C as Claude
     U->>App: "Stomach's been off since Tuesday, saw some blood today"
-    App->>EF: transcript
-    EF->>C: extract structured symptoms
-    C-->>EF: blood_in_stool, abdominal_discomfort, onset 3 days
-    EF-->>App: proposed log entry
-    App->>U: confirm before saving
+    App->>API: voice clip
+    API->>EL: speech to text
+    EL-->>API: transcript
+    API->>C: extract structured symptoms
+    C-->>API: blood_in_stool, abdominal_discomfort, onset 3 days
+    API-->>App: proposed log entry
+    App->>U: Lumi confirms aloud, ElevenLabs voice
     U->>App: confirmed
-    App->>EF: save entry
-    Note over App,EF: red-flag check runs on save
+    App->>API: save entry
+    Note over App,API: red-flag check runs on save
 ```
 
 ## Data model
@@ -132,19 +140,19 @@ git clone git@github.com:janelletam-dev/gutcheck.git
 
 cd gutcheck
 npm install
-cp .env.example .env   # add your Supabase keys
+cp .env.example .env   # add your keys: Neon, Clerk, Claude, ElevenLabs
 npm run dev
 ```
 
 ```bash
 npm run build      # production build
 npx cap sync       # sync to native shells
-supabase db push   # apply migrations
+npm run db:push    # apply Drizzle migrations to Neon
 ```
 
 ## Stack
 
-React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Supabase (auth, Postgres, Edge Functions), Claude API, ZOE nutrition integration.
+React 19, Vite 6, TypeScript, Tailwind CSS, Framer Motion, Capacitor, Vercel serverless functions, Neon Postgres with Drizzle, Clerk auth, Claude API, ElevenLabs voice, ZOE nutrition integration.
 
 ## Roadmap
 
