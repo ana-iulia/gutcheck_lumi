@@ -1,0 +1,100 @@
+<!-- @dsCard group="Auth" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>GutCheck – Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --sand:#EDE8DC;--white:#FFFFFF;--border:#E4DFF0;--card-shadow:0 2px 12px rgba(58,36,67,0.07);
+}
+body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum);position:relative}
+.screen{width:390px;height:844px;display:flex;flex-direction:column;overflow:hidden}
+
+/* hero */
+.hero{height:220px;background:var(--sage-pale);border-radius:0 0 36px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-mark{width:44px;height:44px}
+.logo-text{font-size:28px;font-weight:900;color:var(--sage-dark);letter-spacing:-0.5px}
+.hero-sub{font-size:13px;color:var(--sage);font-weight:600;letter-spacing:0.2px}
+
+/* body */
+.body{flex:1;padding:28px 28px 0;display:flex;flex-direction:column;overflow:hidden}
+h1{font-size:22px;font-weight:800;margin-bottom:4px}
+.sub{font-size:13.5px;color:var(--plum-muted);margin-bottom:24px;line-height:1.5}
+.field{margin-bottom:14px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--plum);margin-bottom:6px;letter-spacing:0.1px}
+.input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:15px;color:var(--plum);background:var(--white);outline:none;appearance:none}
+.input::placeholder{color:var(--plum-muted)}
+.input-focused{border-color:var(--sage)}
+.pw-hint{font-size:11.5px;color:var(--plum-muted);margin-top:5px}
+
+.btn{width:100%;padding:15px;border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.btn-primary{background:#0F6B5C;color:var(--white);margin-top:4px}
+.btn-ghost{background:var(--white);color:var(--plum);border:1.5px solid var(--border);font-size:14px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:9px}
+
+.or{display:flex;align-items:center;gap:12px;margin:18px 0}
+.or-line{flex:1;height:1px;background:var(--border)}
+.or-label{font-size:12px;color:var(--plum-muted);font-weight:600}
+
+.login-row{text-align:center;font-size:13.5px;color:var(--plum-muted);margin-top:16px}
+.login-row a{color:var(--sage-dark);font-weight:700;text-decoration:none}
+
+.footer{margin-top:auto;padding:16px 28px 28px;text-align:center}
+.footer p{font-size:11px;color:var(--plum-muted);line-height:1.6}
+.footer a{color:var(--plum-muted);text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="hero">
+    <div class="logo-wrap">
+      <img class="logo-mark" src="assets/logo.png" style="object-fit:contain;">
+      <div class="logo-text">GutCheck</div>
+    </div>
+    <div class="hero-sub">Listen. Understand. Support.</div>
+  </div>
+
+  <div class="body">
+    <h1>You're in the right place.</h1>
+    <p class="sub">GutCheck helps you take control of your gut health.</p>
+
+    <div class="field">
+      <label>Email address</label>
+      <input class="input" type="email" placeholder="you@example.com" value="">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input class="input input-focused" type="password" placeholder="At least 8 characters" value="••••••••••">
+      <p class="pw-hint">Must be 8 or more characters.</p>
+    </div>
+
+    <button class="btn btn-primary">Create account</button>
+
+    <div class="or"><div class="or-line"></div><span class="or-label">or</span><div class="or-line"></div></div>
+
+    <button class="btn btn-ghost">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
+      Continue with Google
+    </button>
+
+    <p class="login-row">Already know us? <a href="07-home.html">Log in</a></p>
+  </div>
+
+  <div class="footer">
+    <p>By signing up you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.<br>No name required. Your data never leaves your hands.</p>
+  </div>
+</div>
+<script>
+document.querySelector('.btn.btn-primary').addEventListener('click', function() { location.href = '02-onboarding-1.html'; });
+document.querySelector('.btn.btn-ghost').addEventListener('click', function() { location.href = '02-onboarding-1.html'; });
+document.querySelector('.login-row a').href = '07-home.html';
+</script>
+
+</body>
+</html>

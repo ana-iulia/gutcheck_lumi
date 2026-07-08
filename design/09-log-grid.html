@@ -1,0 +1,205 @@
+<!-- @dsCard group="Main App" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>GutCheck – Log: Grid Mode</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --white:#FFFFFF;--border:#E4DFF0;
+}
+body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:390px;height:844px;display:flex;flex-direction:column}
+
+/* header */
+.header{padding:52px 24px 16px;flex-shrink:0}
+.header-row{display:flex;align-items:center;justify-content:space-between}
+.back-btn{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--plum-muted);text-decoration:none;cursor:pointer}
+h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
+.date-label{font-size:13px;color:var(--plum-muted);font-weight:600}
+
+/* mode toggle */
+.mode-toggle{display:flex;background:var(--border);border-radius:12px;padding:3px;margin:16px 24px;flex-shrink:0}
+.mode-btn{flex:1;padding:9px;border-radius:10px;border:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--plum-muted)}
+.mode-btn.active{background:var(--white);color:var(--plum);box-shadow:0 1px 6px rgba(58,36,67,0.1)}
+
+/* scroll */
+.body{flex:1;overflow:hidden;padding:0 24px}
+
+/* section */
+.section-label{font-size:12px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:10px;margin-top:4px}
+
+/* primary grid */
+.symptom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.symptom-cell{background:var(--white);border-radius:18px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--border);cursor:pointer;transition:all .15s}
+.symptom-cell.selected{background:var(--sage-pale);border-color:var(--sage)}
+.symptom-emoji{font-size:28px;line-height:1}
+.symptom-name{font-size:12.5px;font-weight:700;text-align:center;line-height:1.3}
+.symptom-cell.selected .symptom-name{color:var(--sage-dark)}
+
+/* severity when selected */
+.severity-bar{display:flex;gap:4px;margin-top:6px}
+.sev{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.sev.active{background:var(--sage)}
+.sev.active.mod{background:var(--marigold)}
+
+/* bristol picker */
+.bristol-card{background:var(--white);border-radius:18px;padding:16px;border:1.5px solid var(--border);margin-bottom:16px}
+.bristol-row{display:flex;gap:6px;margin-top:8px;justify-content:space-between}
+.bristol-type{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:8px 4px;border-radius:12px;border:1.5px solid transparent}
+.bristol-type.selected{background:var(--sage-pale);border-color:var(--sage)}
+.btype-num{font-size:11px;font-weight:800;color:var(--plum-muted)}
+.btype-shape{height:28px;display:flex;align-items:center;justify-content:center}
+.btype-shape svg{height:100%}
+.bristol-anchor{font-size:11.5px;color:var(--sage-dark);font-weight:600;margin-top:8px;text-align:center;padding:8px;background:var(--sage-pale);border-radius:10px}
+
+/* more symptoms reveal */
+.more-reveal{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border:1.5px dashed var(--border);border-radius:14px;color:var(--plum-muted);font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:16px}
+
+/* save bar */
+.save-bar{padding:16px 24px 32px;background:var(--cream);flex-shrink:0}
+.save-btn{width:100%;padding:16px;background:var(--marigold);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(232,147,10,0.3)}
+.save-note{text-align:center;font-size:12px;color:var(--plum-muted);margin-top:8px;font-weight:500}
+
+/* floating gus */
+.gus-float{position:absolute;bottom:120px;right:20px;width:50px;height:50px}
+
+/* tab bar */
+.tab-bar{height:80px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:2px}
+.tab-icon-wrap{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.tab.active .tab-icon-wrap{background:var(--sage-pale)}
+.tab-label{font-size:10.5px;font-weight:700;color:var(--plum-muted)}
+.tab.active .tab-label{color:var(--sage-dark)}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="header">
+    <div class="header-row">
+      <a href="#" class="back-btn">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 5l-5 5 5 5" stroke="#8A7595" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </a>
+      <div style="font-size:13px;font-weight:600;color:var(--plum-muted)">Tue, 8 Jul</div>
+    </div>
+    <h1>What's your body telling you?</h1>
+    <div class="date-label">Tap anything that applies. Nothing is too small to share.</div>
+  </div>
+
+  <!-- Mode toggle -->
+  <div class="mode-toggle">
+    <button class="mode-btn active">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="1" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="9" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      Tap grid
+    </button>
+    <button class="mode-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      Chat with Gus
+    </button>
+  </div>
+
+  <div class="body">
+    <div class="section-label">Symptoms</div>
+    <div class="symptom-grid">
+      <div class="symptom-cell selected">
+        <div class="symptom-emoji">🩸</div>
+        <div class="symptom-name">Blood</div>
+        <div class="severity-bar"><div class="sev active mod"></div><div class="sev active mod"></div><div class="sev"></div><div class="sev"></div></div>
+      </div>
+      <div class="symptom-cell">
+        <div class="symptom-emoji">🔄</div>
+        <div class="symptom-name">Changed habit</div>
+      </div>
+      <div class="symptom-cell selected">
+        <div class="symptom-emoji">😖</div>
+        <div class="symptom-name">Pain</div>
+        <div class="severity-bar"><div class="sev active"></div><div class="sev"></div><div class="sev"></div><div class="sev"></div></div>
+      </div>
+      <div class="symptom-cell">
+        <div class="symptom-emoji">💨</div>
+        <div class="symptom-name">Bloating</div>
+      </div>
+      <div class="symptom-cell">
+        <div class="symptom-emoji">😴</div>
+        <div class="symptom-name">Fatigue</div>
+      </div>
+      <div class="symptom-cell">
+        <div class="symptom-emoji">⚖️</div>
+        <div class="symptom-name">Weight change</div>
+      </div>
+    </div>
+
+    <!-- Bristol stool picker -->
+    <div class="section-label">Stool type</div>
+    <div class="bristol-card">
+      <div class="bristol-row">
+        <div class="bristol-type"><div class="btype-num">1</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#A8CCC5"><circle cx="12" cy="6" r="5"/><circle cx="8" cy="14" r="5"/><circle cx="16" cy="20" r="5"/></svg></div></div>
+        <div class="bristol-type"><div class="btype-num">2</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#AED0C8"><ellipse cx="12" cy="14" rx="8" ry="12"/></svg></div></div>
+        <div class="bristol-type selected"><div class="btype-num">3</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#7FB6A4"><rect x="6" y="2" width="12" height="24" rx="6"/></svg></div></div>
+        <div class="bristol-type selected"><div class="btype-num">4</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#7FB6A4"><rect x="5" y="2" width="14" height="24" rx="7"/></svg></div></div>
+        <div class="bristol-type"><div class="btype-num">5</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#AED0C8"><ellipse cx="7" cy="10" rx="5" ry="7"/><ellipse cx="17" cy="18" rx="5" ry="7"/></svg></div></div>
+        <div class="bristol-type"><div class="btype-num">6</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#EDE8DC"><path d="M4 4 Q12 8 20 4 Q16 16 20 24 Q12 20 4 24 Q8 16 4 4Z"/></svg></div></div>
+        <div class="bristol-type"><div class="btype-num">7</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#EDE8DC"><ellipse cx="12" cy="14" rx="10" ry="5" opacity="0.7"/></svg></div></div>
+      </div>
+      <div class="bristol-anchor">Types 3 and 4 are most common. Yours today looks normal.</div>
+    </div>
+
+    <!-- More symptoms -->
+    <div class="more-reveal">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#8A7595" stroke-width="2" stroke-linecap="round"/></svg>
+      Something else? Add more symptoms
+    </div>
+  </div>
+
+  <!-- Save bar -->
+  <div class="save-bar">
+    <button class="save-btn">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4.5 4.5L15 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Save today's log
+    </button>
+    <div class="save-note">Gus will confirm before saving anything.</div>
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H14v-5h-4v5H4a1 1 0 01-1-1V9.5z" stroke="#8A7595" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
+      <span class="tab-label">Home</span>
+    </div>
+    <div class="tab active">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 4v14M4 11h14" stroke="#0F6B5C" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="tab-label" style="color:var(--sage-dark)">Log</span>
+    </div>
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polyline points="3,16 8,10 12,13 17,6 21,9" stroke="#8A7595" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <span class="tab-label">Trends</span>
+    </div>
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 2h10a2 2 0 012 2v15l-3.5-2L11 19l-3.5 2L4 19V4a2 2 0 012-2z" stroke="#8A7595" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
+      <span class="tab-label">Report</span>
+    </div>
+    <div class="tab">
+      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" stroke="#8A7595" stroke-width="1.8" fill="none"/><path d="M3 19c0-4 3.6-7 8-7s8 3 8 7" stroke="#8A7595" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div>
+      <span class="tab-label">Account</span>
+    </div>
+  </div>
+</div>
+<script>
+var TAB_URLS = ['07-home.html','09-log-grid.html','11-trends-personal.html','13-report.html','08-account.html'];
+document.querySelectorAll('.tab-bar .tab').forEach(function(tab, i) {
+  tab.style.cursor = 'pointer';
+  tab.addEventListener('click', function() { location.href = TAB_URLS[i]; });
+});
+document.querySelectorAll('.mode-btn')[1].addEventListener('click', function() { location.href = '10-log-chat.html'; });
+document.querySelector('.save-btn').addEventListener('click', function() { location.href = '07-home.html'; });
+document.querySelector('.back-btn').addEventListener('click', function(e) { e.preventDefault(); location.href = '07-home.html'; });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!-- @dsCard group="Onboarding" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>GutCheck – Onboarding 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;
+  --white:#FFFFFF;--border:#E4DFF0;
+}
+body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:390px;height:844px;display:flex;flex-direction:column;padding:0 28px}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;flex-shrink:0}
+.status-time{font-size:15px;font-weight:700}
+.status-icons{display:flex;gap:6px;align-items:center}
+.progress-wrap{margin-top:8px;flex-shrink:0}
+.progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.step-text{font-size:12px;font-weight:700;color:var(--plum-muted);letter-spacing:0.3px;text-transform:uppercase}
+.back-btn{font-size:13px;font-weight:600;color:var(--plum-muted);text-decoration:none;display:flex;align-items:center;gap:4px}
+.progress-bar{height:5px;background:var(--border);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sage),var(--sage-dark));border-radius:99px;width:50%}
+.heading-block{margin-top:28px;margin-bottom:24px;flex-shrink:0}
+h1{font-size:26px;font-weight:900;line-height:1.25;margin-bottom:6px}
+.intro{font-size:14px;color:var(--plum-muted);line-height:1.55}
+.form{flex:1;display:flex;flex-direction:column;gap:20px;overflow:hidden}
+.field-card{background:var(--white);border-radius:20px;padding:20px;box-shadow:0 2px 12px rgba(58,36,67,0.06)}
+.field-label{font-size:12.5px;font-weight:700;color:var(--plum-muted);letter-spacing:0.2px;text-transform:uppercase;margin-bottom:14px}
+
+/* smoker toggle */
+.toggle-row{display:flex;gap:10px}
+.toggle-opt{flex:1;padding:14px 10px;border-radius:14px;border:1.5px solid var(--border);text-align:center;cursor:pointer}
+.toggle-opt.active{background:var(--sage-pale);border-color:var(--sage)}
+.toggle-opt-icon{font-size:24px;margin-bottom:6px}
+.toggle-opt-label{font-size:14px;font-weight:700}
+.toggle-opt.active .toggle-opt-label{color:var(--sage-dark)}
+
+/* weight */
+.weight-row{display:flex;align-items:flex-end;gap:16px}
+.weight-input-wrap{flex:1}
+.big-input{width:100%;padding:14px 16px;border:1.5px solid var(--sage);border-radius:14px;font-family:'Nunito',sans-serif;font-size:28px;font-weight:800;color:var(--plum);background:var(--white);outline:none;text-align:center}
+.unit-toggle{display:flex;flex-direction:column;gap:6px}
+.unit-btn{padding:8px 14px;border-radius:10px;border:1.5px solid var(--border);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--plum-muted);background:transparent}
+.unit-btn.active{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
+.weight-hint{font-size:12px;color:var(--plum-muted);margin-top:8px;text-align:center}
+
+/* ethnicity */
+.eth-scroll{display:flex;flex-wrap:wrap;gap:8px}
+.eth-chip{padding:8px 14px;border-radius:99px;border:1.5px solid var(--border);font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:var(--plum);background:transparent;white-space:nowrap}
+.eth-chip.active{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
+
+.cta{padding:20px 0 32px;flex-shrink:0}
+.btn-primary{width:100%;padding:16px;background:var(--marigold);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="#3A2443"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity=".3"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3.5" stroke="#3A2443" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="2.2" fill="#3A2443"/><path d="M22.5 4.5v3a1.5 1.5 0 000-3z" fill="#3A2443" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <a href="#" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4L6 8l4 4" stroke="#8A7595" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </a>
+      <span class="step-text">Step 2 of 4</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+  </div>
+
+  <div class="heading-block">
+    <h1>A couple of health details</h1>
+    <p class="intro">These help Gus understand your patterns a little better. Your answers are always private.</p>
+  </div>
+
+  <div class="form">
+    <div class="field-card">
+      <div class="field-label">Do you smoke?</div>
+      <div class="toggle-row">
+        <div class="toggle-opt">
+          <div class="toggle-opt-icon">🚬</div>
+          <div class="toggle-opt-label">Yes, I smoke</div>
+        </div>
+        <div class="toggle-opt active">
+          <div class="toggle-opt-icon">🌿</div>
+          <div class="toggle-opt-label">Non-smoker</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-card">
+      <div class="field-label">Current weight</div>
+      <div class="weight-row">
+        <div class="weight-input-wrap">
+          <input class="big-input" type="number" value="65">
+          <p class="weight-hint">No need to be exact. You can update this any time.</p>
+        </div>
+        <div class="unit-toggle">
+          <button class="unit-btn active">kg</button>
+          <button class="unit-btn">lbs</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-card">
+      <div class="field-label">Ethnic background</div>
+      <div class="eth-scroll">
+        <div class="eth-chip active">South Asian</div>
+        <div class="eth-chip">Black British</div>
+        <div class="eth-chip">East Asian</div>
+        <div class="eth-chip">White British</div>
+        <div class="eth-chip">Mixed heritage</div>
+        <div class="eth-chip">Other</div>
+        <div class="eth-chip">Prefer not to say</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <button class="btn-primary">
+      Continue
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 5l4 4-4 4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+<script>
+document.querySelector('.back-btn').href = '02-onboarding-1.html';
+document.querySelector('.btn-primary').addEventListener('click', function() { location.href = '04-onboarding-3.html'; });
+</script>
+
+</body>
+</html>

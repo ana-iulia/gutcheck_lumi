@@ -1,0 +1,79 @@
+<!-- @dsCard group="Onboarding" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>GutCheck – Meet Gus</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --white:#FFFFFF;--border:#E4DFF0;
+}
+body{width:390px;height:844px;overflow:hidden;background:var(--sage-pale);font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:390px;height:844px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+
+/* Background circles */
+.bg-circle-1{position:absolute;width:320px;height:320px;border-radius:50%;background:var(--sage-light);opacity:0.35;top:-80px;left:-60px}
+.bg-circle-2{position:absolute;width:280px;height:280px;border-radius:50%;background:var(--sage-light);opacity:0.25;bottom:-60px;right:-80px}
+
+/* Gus avatar area */
+.gus-area{margin-top:100px;display:flex;flex-direction:column;align-items:center;z-index:1}
+.gus-svg{width:180px;height:180px;filter:drop-shadow(0 8px 24px rgba(127,182,164,0.4))}
+
+/* Speech bubble */
+.bubble{background:var(--white);border-radius:20px;padding:18px 22px;margin-top:28px;max-width:310px;position:relative;box-shadow:0 4px 20px rgba(58,36,67,0.1);z-index:1}
+.bubble::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:12px solid var(--white)}
+.bubble-name{font-size:12px;font-weight:700;color:var(--sage);letter-spacing:0.3px;margin-bottom:6px;text-transform:uppercase}
+.bubble-text{font-size:15.5px;line-height:1.6;color:var(--plum)}
+.bubble-text strong{color:var(--sage-dark)}
+
+/* dots */
+.dots{display:flex;gap:6px;margin-top:28px;z-index:1}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sage-light)}
+.dot.active{width:24px;border-radius:99px;background:var(--sage-dark)}
+
+/* CTA */
+.cta-area{position:absolute;bottom:0;left:0;right:0;padding:24px 28px 48px;z-index:1}
+.btn-primary{width:100%;padding:17px;background:var(--marigold);color:var(--white);border:none;border-radius:18px;font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(232,147,10,0.35)}
+.btn-ghost{width:100%;padding:14px;background:transparent;color:var(--plum-muted);border:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="bg-circle-1"></div>
+  <div class="bg-circle-2"></div>
+
+  <div class="gus-area">
+    <!-- Gus SVG character -->
+    <img class="gus-svg" src="assets/logo.png" style="object-fit:contain;">
+
+    <div class="bubble">
+      <div class="bubble-name">Gus</div>
+      <div class="bubble-text">
+        Hello! I'm <strong>Gus</strong>. I'm here to help you tune in to how your gut is feeling, notice patterns you might not spot on your own, and make those GP conversations a little easier. Everything you tell me stays between us.
+      </div>
+    </div>
+
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <button class="btn-primary">Nice to meet you, Gus</button>
+    <button class="btn-ghost">Skip intro</button>
+  </div>
+</div>
+<script>
+document.querySelector('.btn-primary').addEventListener('click', function() { location.href = '06-how-it-works.html'; });
+document.querySelector('.btn-ghost').addEventListener('click', function() { location.href = '07-home.html'; });
+</script>
+
+</body>
+</html>
