@@ -11,3 +11,4 @@ openai
 python-dotenv
 pydantic
 supabase
+fpdf2

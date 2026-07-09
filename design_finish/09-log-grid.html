@@ -3,182 +3,594 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
-<title>GutCheck – Log: Grid Mode</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GutCheck – Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
   --white:#FFFFFF;--border:#E4DFF0;
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
-.screen{width:390px;height:844px;display:flex;flex-direction:column}
+body{width:100%;height:100dvh;overflow:hidden;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column}
 
-/* header */
-.header{padding:52px 24px 16px;flex-shrink:0}
-.header-row{display:flex;align-items:center;justify-content:space-between}
-.back-btn{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--plum-muted);text-decoration:none;cursor:pointer}
-h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
-.date-label{font-size:13px;color:var(--plum-muted);font-weight:600}
+/* ── persistent header ── */
+.header{padding:clamp(20px,3.5vh,32px) clamp(24px,6vw,36px) 12px;flex-shrink:0}
+.greeting{font-size:13px;font-weight:700;color:var(--sage-dark);margin-bottom:3px;letter-spacing:0.1px}
+h1{font-size:clamp(17px,5vw,22px);font-weight:900;color:var(--plum);margin-bottom:4px;line-height:1.25}
+.subtext{font-size:12.5px;color:var(--plum-muted);line-height:1.5;font-weight:500}
 
-/* mode toggle */
-.mode-toggle{display:flex;background:var(--border);border-radius:12px;padding:3px;margin:16px 24px;flex-shrink:0}
-.mode-btn{flex:1;padding:9px;border-radius:10px;border:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--plum-muted)}
-.mode-btn.active{background:var(--white);color:var(--plum);box-shadow:0 1px 6px rgba(58,36,67,0.1)}
+/* ── mode toggle ── */
+.mode-wrap{padding:10px clamp(24px,6vw,36px);flex-shrink:0}
+.mode-toggle{display:flex;background:var(--white);border:1.5px solid var(--sage);border-radius:99px;padding:3px}
+.mode-btn{flex:1;padding:10px;border-radius:99px;border:none;font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;background:transparent;color:var(--plum);transition:background .18s,color .18s}
+.mode-btn.active{background:var(--sage);color:var(--white)}
 
-/* scroll */
-.body{flex:1;overflow:hidden;padding:0 24px}
+/* ── content area ── */
+.content-area{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
 
-/* section */
-.section-label{font-size:12px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:10px;margin-top:4px}
+/* ── TAP GRID VIEW ── */
+.grid-view{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.grid-scroll{flex:1;overflow-y:auto;padding:4px clamp(24px,6vw,36px) 0}
+.symptom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:8px}
+.sym-cell{background:var(--white);border-radius:16px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--border);cursor:pointer;transition:border-color .15s,background .15s;position:relative;min-height:86px;justify-content:center}
+.sym-cell.logged{background:var(--sage-pale);border-color:var(--sage)}
+.sym-icon{font-size:26px;line-height:1}
+.sym-label{font-size:11.5px;font-weight:700;text-align:center;line-height:1.3;color:var(--plum)}
+.sym-cell.logged .sym-label{color:var(--sage-dark)}
+.sym-summary{font-size:10px;font-weight:600;color:var(--sage-dark);text-align:center;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.req-tag{position:absolute;top:-5px;right:8px;font-size:6.5px;font-weight:800;background:var(--sage);color:var(--white);padding:1px 4px;border-radius:99px;letter-spacing:0.3px;text-transform:uppercase}
 
-/* primary grid */
-.symptom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.symptom-cell{background:var(--white);border-radius:18px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--border);cursor:pointer;transition:all .15s}
-.symptom-cell.selected{background:var(--sage-pale);border-color:var(--sage)}
-.symptom-emoji{font-size:28px;line-height:1}
-.symptom-name{font-size:12.5px;font-weight:700;text-align:center;line-height:1.3}
-.symptom-cell.selected .symptom-name{color:var(--sage-dark)}
+/* ── save bar ── */
+.save-bar{padding:10px clamp(24px,6vw,36px) 12px;flex-shrink:0}
+.save-btn{width:100%;padding:15px;background:var(--sage-dark);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.blood-warn{font-size:12.5px;color:#C0392B;font-weight:600;text-align:center;margin-top:8px;display:none;line-height:1.4}
+.blood-warn.show{display:block}
 
-/* severity when selected */
-.severity-bar{display:flex;gap:4px;margin-top:6px}
-.sev{width:8px;height:8px;border-radius:50%;background:var(--border)}
-.sev.active{background:var(--sage)}
-.sev.active.mod{background:var(--marigold)}
+/* ── DETAIL VIEW ── */
+.detail-view{position:absolute;inset:0;background:var(--cream);display:none;flex-direction:column;z-index:10}
+.detail-view.open{display:flex}
+.detail-header{display:flex;align-items:center;gap:10px;padding:16px clamp(24px,6vw,36px) 14px;flex-shrink:0;border-bottom:1px solid var(--border)}
+.detail-back{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--plum-muted);padding:0;font-family:'Nunito',sans-serif;flex-shrink:0}
+.detail-title{font-size:17px;font-weight:900;color:var(--plum)}
+.detail-scroll{flex:1;overflow-y:auto;padding:18px clamp(24px,6vw,36px)}
+.detail-done{padding:10px clamp(24px,6vw,36px) 16px;flex-shrink:0}
+.done-btn{width:100%;padding:15px;background:var(--sage-dark);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer}
 
-/* bristol picker */
-.bristol-card{background:var(--white);border-radius:18px;padding:16px;border:1.5px solid var(--border);margin-bottom:16px}
-.bristol-row{display:flex;gap:6px;margin-top:8px;justify-content:space-between}
-.bristol-type{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:8px 4px;border-radius:12px;border:1.5px solid transparent}
-.bristol-type.selected{background:var(--sage-pale);border-color:var(--sage)}
-.btype-num{font-size:11px;font-weight:800;color:var(--plum-muted)}
-.btype-shape{height:28px;display:flex;align-items:center;justify-content:center}
+/* detail section labels */
+.sec{font-size:11px;font-weight:800;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:10px;margin-top:20px}
+.sec:first-child{margin-top:0}
+
+/* severity */
+.sev-row{display:flex;gap:8px}
+.sev-btn{flex:1;padding:12px 4px;border-radius:12px;border:1.5px solid var(--border);background:var(--white);font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:700;color:var(--plum);cursor:pointer;transition:all .15s;text-align:center}
+.sev-btn.active{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
+
+/* reason chips */
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--white);font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:var(--plum);cursor:pointer;transition:all .15s}
+.chip.active{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
+
+/* bristol */
+.bristol-row{display:flex;gap:5px;justify-content:space-between}
+.btype{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:8px 3px;border-radius:12px;border:1.5px solid transparent;transition:all .15s}
+.btype.active{background:var(--sage-pale);border-color:var(--sage)}
+.btype-num{font-size:10.5px;font-weight:800;color:var(--plum-muted)}
+.btype-shape{height:32px;display:flex;align-items:center;justify-content:center}
 .btype-shape svg{height:100%}
-.bristol-anchor{font-size:11.5px;color:var(--sage-dark);font-weight:600;margin-top:8px;text-align:center;padding:8px;background:var(--sage-pale);border-radius:10px}
 
-/* more symptoms reveal */
-.more-reveal{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border:1.5px dashed var(--border);border-radius:14px;color:var(--plum-muted);font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:16px}
+/* stool colour swatches */
+.swatch-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.swatch-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.swatch{width:34px;height:34px;border-radius:50%;border:2.5px solid transparent;transition:border-color .15s}
+.swatch.active{border-color:var(--sage-dark)}
+.swatch-label{font-size:9px;font-weight:700;color:var(--plum-muted);text-align:center;width:40px}
 
-/* save bar */
-.save-bar{padding:16px 24px 32px;background:var(--cream);flex-shrink:0}
-.save-btn{width:100%;padding:16px;background:var(--marigold);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(232,147,10,0.3)}
-.save-note{text-align:center;font-size:12px;color:var(--plum-muted);margin-top:8px;font-weight:500}
+/* weight toggle */
+.weight-row{display:flex;gap:10px}
+.weight-btn{flex:1;padding:14px;border-radius:14px;border:1.5px solid var(--border);background:var(--white);font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:700;color:var(--plum);cursor:pointer;text-align:center;transition:all .15s}
+.weight-btn.active{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
 
-/* floating gus */
-.gus-float{position:absolute;bottom:120px;right:20px;width:50px;height:50px}
+/* mood */
+.mood-row{display:flex;justify-content:space-between;gap:5px}
+.mood-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 3px;border-radius:12px;border:1.5px solid transparent;cursor:pointer;transition:all .15s;background:transparent}
+.mood-btn.active{background:var(--sage-pale);border-color:var(--sage)}
+.mood-emoji{font-size:24px;line-height:1}
+.mood-label{font-size:9.5px;font-weight:700;color:var(--plum-muted);text-align:center}
 
-/* tab bar */
-.tab-bar{height:80px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
+/* text inputs in detail */
+.detail-input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:15px;color:var(--plum);background:var(--white);outline:none}
+.detail-input::placeholder{color:var(--plum-muted)}
+.add-row{display:flex;gap:8px;align-items:center;margin-top:4px}
+.add-row .detail-input{flex:1}
+.add-btn{padding:13px 16px;background:var(--sage);color:white;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--sage-pale);border-radius:99px;font-size:13px;font-weight:600;color:var(--sage-dark)}
+.tag-x{font-size:15px;cursor:pointer;color:var(--sage);line-height:1;font-weight:900}
+
+/* ── CHAT VIEW ── */
+.chat-view{flex:1;display:none;flex-direction:column;overflow:hidden}
+.chat-view.active{display:flex}
+.chat-scroll{flex:1;overflow-y:auto;padding:12px clamp(24px,6vw,36px);display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:10px;max-width:90%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-av{width:28px;height:28px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:2px}
+.bubble{padding:11px 15px;border-radius:18px;font-size:14px;line-height:1.55}
+.bubble.lumi{background:var(--white);border-radius:4px 18px 18px 18px;box-shadow:0 1px 6px rgba(58,36,67,0.08);color:var(--plum)}
+.bubble.user{background:var(--sage);color:white;border-radius:18px 4px 18px 18px}
+.chat-input-area{padding:10px clamp(24px,6vw,36px) 14px;flex-shrink:0;border-top:1px solid var(--border)}
+.chat-row{display:flex;gap:8px;align-items:flex-end}
+.chat-text{flex:1;padding:11px 14px;border:1.5px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:14px;color:var(--plum);background:var(--white);outline:none;resize:none;min-height:44px;max-height:100px}
+.chat-text::placeholder{color:var(--plum-muted)}
+.chat-mic{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.chat-send{width:44px;height:44px;border-radius:12px;background:var(--sage-dark);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+
+/* ── tab bar ── */
+.tab-bar{height:clamp(60px,9vh,80px);background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:2px}
 .tab-icon-wrap{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:10px}
 .tab.active .tab-icon-wrap{background:var(--sage-pale)}
 .tab-label{font-size:10.5px;font-weight:700;color:var(--plum-muted)}
 .tab.active .tab-label{color:var(--sage-dark)}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   WARM PAPER + INK THEME — colours, weights, borders, depth only.
+   Layout, spacing, copy, icons, font-family, and JS: unchanged.
+═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Root token overrides ── */
+:root{
+  --plum:          #0f6b5c;
+  --plum-muted:    #6b6250;
+  --sage:          #3F6B4A;
+  --sage-dark:     #3F6B4A;
+  --sage-light:    #3F6B4A;
+  --sage-pale:     #faf6f0;
+  --marigold:      #3F6B4A;
+  --marigold-pale: #faf6f0;
+  --cream:         #faf6f0;
+  --white:         #faf6f0;
+  --border:        #ddd4c0;
+  --sand:          #faf6f0;
+}
+
+/* ── 2. Page background and text ── */
+body{
+  background: #faf6f0 !important;
+  color: #0f6b5c !important;
+}
+.screen{ background: #faf6f0 !important; }
+
+/* ── 3. Cards — flat 1px border, same background as page, 8px radius ── */
+.card,.field-card,.today-card,.week-card,.report-card,.explain-card,
+.consist-card,.streak-section,.streak-banner,.belong-banner,
+.privacy-banner,.confirm-card,.gus-bubble,.sym-chips,
+.acct-header,.strength-card,.insight-card,.stat-cell{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+/* share-confirm: subtle tint to signal a completed action */
+.share-confirm{
+  background: #eaf0e8 !important;
+  border: 1px solid #3F6B4A !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+
+/* ── 4. Header bands ── */
+.hero,.gus-strip{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+.acct-header{
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+
+/* ── 5. Tab bar ── */
+.tab-bar{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.tab-label{color:#6b6250 !important;font-weight:700 !important;}
+.tab.active .tab-label{color:#0f6b5c !important;font-weight:800 !important;}
+.tab-icon-wrap svg path,.tab-icon-wrap svg polyline,.tab-icon-wrap svg circle{stroke:#3F6B4A !important;}
+.tab.active .tab-icon-wrap svg path,
+.tab.active .tab-icon-wrap svg polyline,
+.tab.active .tab-icon-wrap svg circle{stroke:#0f6b5c !important;}
+.tab.active .tab-icon-wrap{background:transparent !important;}
+
+/* ── 6. Primary buttons ── */
+.btn-primary,.save-btn,.done-btn,.log-now-btn,.confirm-yes,
+button.btn-save,#generate-btn,#share-btn,#gp-save-btn,#gp-save,#ec-save{
+  background: #0f6b5c !important;
+  color: #faf6f0 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* ── 7. Secondary / ghost buttons ── */
+.btn-ghost,.btn-secondary,.confirm-no,.overlay-back,
+.gp-back,.add-btn,.back-btn,.btn-outline{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.btn-outline.next{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+}
+.edu-btn,.voice-btn{
+  background: rgba(250,246,240,0.15) !important;
+  border: 1px solid rgba(250,246,240,0.4) !important;
+  color: #faf6f0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.quick-fill{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+.quick-fill svg path{stroke:#6b6250 !important;}
+
+/* ── 8. Input fields ── */
+.input,.gp-input,.hw-input,.hw-input-sm,.form-input,
+.text-input,.detail-input,.chat-text{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.name-input{background:transparent !important;border:none !important;color:#0f6b5c !important;}
+.range-select{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+}
+.input::placeholder,.gp-input::placeholder,.hw-input::placeholder,
+.hw-input-sm::placeholder,.name-input::placeholder,.form-input::placeholder,
+.text-input::placeholder,.detail-input::placeholder,.chat-text::placeholder{
+  color: #6b6250 !important;
+}
+.input:focus,.gp-input:focus,.form-input:focus,.detail-input:focus{
+  border-color: #3F6B4A !important;
+  box-shadow: none !important;
+}
+
+/* ── 9. Mode / timeline tab toggles — underline selected state ── */
+.tab-toggle,.mode-toggle{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab,.mode-btn{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  color: #6b6250 !important;
+  font-weight: 700 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab.active,.mode-btn.active{
+  color: #0f6b5c !important;
+  font-weight: 800 !important;
+  border-bottom: 2px solid #0f6b5c !important;
+  background: transparent !important;
+}
+.filter-count{background:#0f6b5c !important;color:#faf6f0 !important;}
+
+/* ── 10. Chips — unselected: flat, no fill ── */
+.period-chip,.chip,.eth-chip,.unit-btn,.sym-chip,
+.sev-btn,.weight-btn,.sex-opt,.toggle-opt,.filter-btn{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  box-shadow: none !important;
+}
+.sex-opt-label,.toggle-opt-label,.mood-label,.btype-num,.swatch-label{color:#6b6250 !important;}
+
+/* ── 11. Chips — selected: outline only, no fill ── */
+.period-chip.active,.chip.active,.eth-chip.active,.unit-btn.active,
+.sym-chip.active,.sev-btn.active,.weight-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+.sex-opt.selected,.toggle-opt.active,.btype.active,.mood-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+}
+.sex-opt.selected .sex-opt-label,.toggle-opt.active .toggle-opt-label{
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+
+/* ── 12. Switches ── */
+.switch{background:#3F6B4A !important;}
+.switch.off{background:#ddd4c0 !important;}
+.switch-thumb,.toggle-thumb{background:#faf6f0 !important;}
+.toggle-switch{background:#ddd4c0 !important;}
+.toggle-switch.on{background:#3F6B4A !important;}
+
+/* ── 13. Progress bars ── */
+.progress-bar,.strength-bar-wrap,.completeness-bar-wrap{background:#ddd4c0 !important;}
+.progress-fill,.strength-fill,#strength-fill,.completeness-fill{background:#0f6b5c !important;}
+
+/* ── 14. Pips ── */
+.pip{background:#ddd4c0 !important;}
+.pip.done{background:#0f6b5c !important;}
+.pip.today{background:#3F6B4A !important;}
+
+/* ── 15. Day dots / week circles ── */
+.day-dot{background:#ddd4c0 !important;color:#6b6250 !important;}
+.day-dot.logged{background:#0f6b5c !important;color:#faf6f0 !important;}
+.day-dot.today{background:#3F6B4A !important;color:#faf6f0 !important;}
+.day-circle.logged{background:#0f6b5c !important;}
+.day-circle.empty{background:#faf6f0 !important;border-color:#ddd4c0 !important;}
+.day-circle.today-pending{background:#faf6f0 !important;border-color:#3F6B4A !important;}
+.today-dot{background:#3F6B4A !important;}
+
+/* ── 16. Community bars ── */
+.rank-bar-wrap,.freq-bar-wrap{background:#ddd4c0 !important;}
+.rank-bar,.freq-bar{background:#0f6b5c !important;}
+.stat-big,.streak-num{color:#0f6b5c !important;}
+
+/* ── 17. List-style rows — bottom divider only, no box ── */
+.missing-item,.edu-item,.freq-row,.rank-row,.notif-row,.detail-row,.profile-row{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.or-line,.notif-divider{background:#ddd4c0 !important;}
+.detail-header{border-bottom:1px solid #ddd4c0 !important;}
+.rc-head{border-bottom-color:#ddd4c0 !important;}
+.consist-stat+.consist-stat{border-left-color:#ddd4c0 !important;}
+
+/* ── 18. "Did you know" — single high-contrast block, stays dark ── */
+.edu-banner{
+  background: #0f6b5c !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.edu-banner .edu-label,.edu-banner .edu-title,
+.edu-banner p,.edu-banner span{color:#faf6f0 !important;}
+.edu-banner .edu-btn{
+  background: rgba(250,246,240,0.15) !important;
+  color: #faf6f0 !important;
+  border: 1px solid rgba(250,246,240,0.35) !important;
+  border-radius: 8px !important;
+}
+
+/* ── 19. Insight card ── */
+.insight-card{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.insight-text{color:#0f6b5c !important;}
+.insight-sub{color:#6b6250 !important;}
+
+/* ── 20. Chat bubbles and input area ── */
+.bubble.lumi{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  box-shadow: none !important;
+}
+.bubble.user{background:#0f6b5c !important;color:#faf6f0 !important;border:none !important;}
+.chat-input-area,.input-area{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.chat-send,.send-btn{background:#0f6b5c !important;border-radius:8px !important;}
+.chat-mic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;border-radius:8px !important;}
+.msg-av{background:#3F6B4A !important;}
+
+/* ── 21. Symptom grid ── */
+.sym-cell{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.sym-cell.logged{background:#faf6f0 !important;border:1.5px solid #0f6b5c !important;}
+.sym-label{color:#0f6b5c !important;}
+.sym-cell.logged .sym-label{color:#0f6b5c !important;font-weight:700 !important;}
+.req-tag{background:#3F6B4A !important;color:#faf6f0 !important;}
+
+/* ── 22. Detail view ── */
+.detail-view{background:#faf6f0 !important;border-top:1px solid #ddd4c0 !important;}
+.detail-title{color:#0f6b5c !important;}
+.detail-back,.sec{color:#3F6B4A !important;}
+.tag{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+.tag-x{color:#6b6250 !important;}
+
+/* ── 23. Overlays / form sheets ── */
+.overlay,#gp-view,#gp-overlay,#ec-overlay{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── 24. GP explain box ── */
+.gp-explain{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+
+/* ── 25. Consist card internals ── */
+.consist-nums{background:transparent !important;border:none !important;}
+.consist-num{color:#0f6b5c !important;}
+.consist-label,.consist-nudge{color:#6b6250 !important;}
+
+/* ── 26. Learn More icons ── */
+.edu-icon{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  border-radius: 8px !important;
+}
+.edu-icon svg path,.edu-icon svg rect,.edu-icon svg circle{stroke:#3F6B4A !important;}
+.status-icon{background:#faf6f0 !important;}
+
+/* ── 27. Register / onboarding ── */
+.logo-text{color:#0f6b5c !important;}
+.optional-badge{background:#faf6f0 !important;color:#6b6250 !important;border:1px solid #ddd4c0 !important;}
+.dot{background:#ddd4c0 !important;}
+.dot.active{background:#0f6b5c !important;}
+/* remove decorative background circles */
+.bg-circle-1,.bg-circle-2{opacity:0 !important;}
+.avatar,.profile-pic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+
+/* meet-Lumi speech bubble */
+.bubble:not(.lumi):not(.user){
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.bubble::before{border-bottom-color:#ddd4c0 !important;}
+.bubble-text{color:#6b6250 !important;}
+.bubble-text strong,.bubble-name{color:#0f6b5c !important;}
+.gus-bubble::after{border-top-color:#faf6f0 !important;}
+
+/* slides */
+.slide-title{color:#0f6b5c !important;}
+.slide-label,.slide-body{color:#6b6250 !important;}
+
+/* ── 28. Key text overrides ── */
+h1,h2,h3{color:#0f6b5c !important;}
+.notif-text,.missing-label,.profile-name,.status-headline,
+.streak-headline,.greeting-big,.rc-wordmark,.overlay-title,
+.detail-title,.edu-title{color:#0f6b5c !important;}
+.belong-text,.belong-text span,.privacy-text strong{color:#0f6b5c !important;}
+.greeting-small,.greeting,.subtext{color:#3F6B4A !important;}
+.footer p,.footer a{color:#6b6250 !important;}
+.login-row{color:#6b6250 !important;}
+.login-row a{color:#3F6B4A !important;}
+.form-warn,.gp-warn,.blood-warn{color:#c0392b !important;}
+.strength-pct,.completeness-pct{color:#0f6b5c !important;}
+.card-title{color:#6b6250 !important;}
+.card-title-icon{color:#3F6B4A !important;}
+.gus-name{color:#0f6b5c !important;}
+.confirm-title{color:#3F6B4A !important;}
+.explain-text,.gp-explain p{color:#6b6250 !important;}
+.belong-icon{color:#3F6B4A !important;}
+
+/* ── 29. SVG icons — default accent, active ink ── */
+.filter-btn svg path,.filter-chevron path{stroke:#3F6B4A !important;}
+.tab-icon-wrap svg path{stroke:#3F6B4A !important;}
+
+/* ── 30. Slider ── */
+.slider::-webkit-slider-thumb{background:#0f6b5c !important;border-color:#ddd4c0 !important;}
+
+/* ── 31. Warning / error text ── */
+.form-warn{color:#c0392b !important;}
+
 </style>
 </head>
 <body>
 <div class="screen">
+
+  <!-- ── PERSISTENT HEADER ── -->
   <div class="header">
-    <div class="header-row">
-      <a href="#" class="back-btn">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 5l-5 5 5 5" stroke="#8A7595" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Back
-      </a>
-      <div style="font-size:13px;font-weight:600;color:var(--plum-muted)">Tue, 8 Jul</div>
-    </div>
-    <h1>What's your body telling you?</h1>
-    <div class="date-label">Tap anything that applies. Nothing is too small to share.</div>
+    <div class="greeting" id="greeting"></div>
+    <h1>How is your gut feeling today?</h1>
+    <p class="subtext" id="log-subtext">Tap anything that feels true, or tell Lumi in your own words. Nothing is too small to share.</p>
   </div>
 
-  <!-- Mode toggle -->
-  <div class="mode-toggle">
-    <button class="mode-btn active">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="1" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="9" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-      Tap grid
-    </button>
-    <button class="mode-btn">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-      Chat with Lumni
-    </button>
-  </div>
-
-  <div class="body">
-    <div class="section-label">Symptoms</div>
-    <div class="symptom-grid">
-      <div class="symptom-cell selected">
-        <div class="symptom-emoji">🩸</div>
-        <div class="symptom-name">Blood</div>
-        <div class="severity-bar"><div class="sev active mod"></div><div class="sev active mod"></div><div class="sev"></div><div class="sev"></div></div>
-      </div>
-      <div class="symptom-cell">
-        <div class="symptom-emoji">🔄</div>
-        <div class="symptom-name">Changed habit</div>
-      </div>
-      <div class="symptom-cell selected">
-        <div class="symptom-emoji">😖</div>
-        <div class="symptom-name">Pain</div>
-        <div class="severity-bar"><div class="sev active"></div><div class="sev"></div><div class="sev"></div><div class="sev"></div></div>
-      </div>
-      <div class="symptom-cell">
-        <div class="symptom-emoji">💨</div>
-        <div class="symptom-name">Bloating</div>
-      </div>
-      <div class="symptom-cell">
-        <div class="symptom-emoji">😴</div>
-        <div class="symptom-name">Fatigue</div>
-      </div>
-      <div class="symptom-cell">
-        <div class="symptom-emoji">⚖️</div>
-        <div class="symptom-name">Weight change</div>
-      </div>
-    </div>
-
-    <!-- Bristol stool picker -->
-    <div class="section-label">Stool type</div>
-    <div class="bristol-card">
-      <div class="bristol-row">
-        <div class="bristol-type"><div class="btype-num">1</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#A8CCC5"><circle cx="12" cy="6" r="5"/><circle cx="8" cy="14" r="5"/><circle cx="16" cy="20" r="5"/></svg></div></div>
-        <div class="bristol-type"><div class="btype-num">2</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#AED0C8"><ellipse cx="12" cy="14" rx="8" ry="12"/></svg></div></div>
-        <div class="bristol-type selected"><div class="btype-num">3</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#7FB6A4"><rect x="6" y="2" width="12" height="24" rx="6"/></svg></div></div>
-        <div class="bristol-type selected"><div class="btype-num">4</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#7FB6A4"><rect x="5" y="2" width="14" height="24" rx="7"/></svg></div></div>
-        <div class="bristol-type"><div class="btype-num">5</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#AED0C8"><ellipse cx="7" cy="10" rx="5" ry="7"/><ellipse cx="17" cy="18" rx="5" ry="7"/></svg></div></div>
-        <div class="bristol-type"><div class="btype-num">6</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#EDE8DC"><path d="M4 4 Q12 8 20 4 Q16 16 20 24 Q12 20 4 24 Q8 16 4 4Z"/></svg></div></div>
-        <div class="bristol-type"><div class="btype-num">7</div><div class="btype-shape"><svg viewBox="0 0 24 28" fill="#EDE8DC"><ellipse cx="12" cy="14" rx="10" ry="5" opacity="0.7"/></svg></div></div>
-      </div>
-      <div class="bristol-anchor">Types 3 and 4 are most common. Yours today looks normal.</div>
-    </div>
-
-    <!-- More symptoms -->
-    <div class="more-reveal">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#8A7595" stroke-width="2" stroke-linecap="round"/></svg>
-      Something else? Add more symptoms
+  <!-- ── MODE TOGGLE ── -->
+  <div class="mode-wrap">
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btn-tap">Tap grid</button>
+      <button class="mode-btn" id="btn-chat">Chat with Lumi</button>
     </div>
   </div>
 
-  <!-- Save bar -->
-  <div class="save-bar">
-    <button class="save-btn">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4.5 4.5L15 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Save today's log
-    </button>
-    <div class="save-note">Lumni will confirm before saving anything.</div>
-  </div>
+  <!-- ── CONTENT AREA ── -->
+  <div class="content-area">
 
-  <!-- Tab bar -->
+    <!-- TAP GRID VIEW -->
+    <div class="grid-view" id="grid-view">
+      <div class="grid-scroll">
+        <div class="symptom-grid" id="symptom-grid"></div>
+      </div>
+      <div class="save-bar">
+        <button class="save-btn" id="save-btn">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4.5 4.5L15 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Save today's log
+        </button>
+        <div class="blood-warn" id="blood-warn">Please log Stool and Blood before saving.</div>
+      </div>
+    </div>
+
+    <!-- DETAIL VIEW (overlays grid) -->
+    <div class="detail-view" id="detail-view">
+      <div class="detail-header">
+        <button class="detail-back" id="detail-back">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4l-6 5 6 5" stroke="#8A7595" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <div class="detail-title" id="detail-title"></div>
+      </div>
+      <div class="detail-scroll" id="detail-scroll"></div>
+      <div class="detail-done">
+        <button class="done-btn" id="done-btn">Done</button>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+
+  <!-- TAB BAR -->
   <div class="tab-bar">
-    <div class="tab">
-      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H14v-5h-4v5H4a1 1 0 01-1-1V9.5z" stroke="#8A7595" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
-      <span class="tab-label">Home</span>
-    </div>
     <div class="tab active">
       <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 4v14M4 11h14" stroke="#0F6B5C" stroke-width="2" stroke-linecap="round"/></svg></div>
       <span class="tab-label" style="color:var(--sage-dark)">Log</span>
-    </div>
-    <div class="tab">
-      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 5.5a2.5 2.5 0 012.5-2.5h9A2.5 2.5 0 0118 5.5v6A2.5 2.5 0 0115.5 14H10l-3.5 3V14H6.5A2.5 2.5 0 014 11.5v-6z" stroke="#8A7595" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-      <span class="tab-label">Chat</span>
     </div>
     <div class="tab">
       <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polyline points="3,16 8,10 12,13 17,6 21,9" stroke="#8A7595" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
@@ -193,6 +605,10 @@ h1{font-size:22px;font-weight:900;margin-top:10px;margin-bottom:4px}
       <span class="tab-label">Account</span>
     </div>
   </div>
-</div>
-<script src="assets/app.js"></script></body>
+
+</div><!-- /screen -->
+
+<script src="assets/app.js"></script>
+
+</body>
 </html>

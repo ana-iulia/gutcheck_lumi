@@ -19,11 +19,16 @@ Each entry shows date, symptoms logged, and severity (1=mild, 5=severe).
 History:
 {history}
 
-Your task: write a warm, personal 2-3 sentence narration of what you notice.
-- Mention any symptoms that appear frequently or are worsening
-- Mention anything that seems to be improving
+Your task: write a warm, personal 2-3 sentence narration that compares their more
+recent logs to their earlier ones in this same list.
+- Name what's new, what's changed, or what's shifted in severity between the
+  earlier entries and the most recent ones, not just what's frequent overall.
+- If something has eased up, say so warmly. If something new has appeared or
+  gotten more frequent, name that gently.
 - Never diagnose. Always invite, never conclude.
-- End with one gentle question.
+- End by asking whether anything was different recently, in a warm, open way,
+  for example around food, sleep, stress, or routine, so the user has a
+  concrete prompt to answer, not a vague "how are you feeling" question.
 
 Also return a short highlights list (e.g. ["fatigue ↑", "sleep ↓", "headaches stable"]).
 
@@ -69,23 +74,35 @@ class PatternDetective:
             )
 
         top_symptom, top_count = symptom_counts.most_common(1)[0]
+        recent_symptoms = Counter(s for log in history[:14] for s in log.symptoms)
+        older_symptoms = Counter(s for log in history[14:28] for s in log.symptoms)
         recent_severities = [log.severity for log in history[:14] if log.severity]
         older_severities = [log.severity for log in history[14:28] if log.severity]
 
+        new_symptoms = [s for s in recent_symptoms if s not in older_symptoms]
+        eased_symptoms = [s for s in older_symptoms if s not in recent_symptoms]
+
         highlights = [f"{top_symptom} in {top_count} logs"]
         narration = f"{top_symptom.title()} shows up most often in your recent logs."
+
+        if new_symptoms:
+            narration += f" {new_symptoms[0].title()} is new compared to your earlier logs."
+            highlights.append(f"{new_symptoms[0]} new")
+        elif eased_symptoms:
+            narration += f" {eased_symptoms[0].title()} hasn't shown up recently, which is good to see."
+            highlights.append(f"{eased_symptoms[0]} eased")
 
         if recent_severities and older_severities:
             avg_recent = sum(recent_severities) / len(recent_severities)
             avg_older = sum(older_severities) / len(older_severities)
             if avg_recent > avg_older + 0.5:
-                narration += " Your severity has been a bit higher lately."
+                narration += " Severity has also crept up compared to before."
                 highlights.append("severity trending up")
             elif avg_recent < avg_older - 0.5:
-                narration += " Your severity looks a little lower lately."
+                narration += " Severity looks lower than it was before, too."
                 highlights.append("severity trending down")
 
-        narration += " What feels most worth paying attention to next?"
+        narration += " Was anything different recently, like food, sleep, stress or routine?"
         return TrendNarration(user_id="", narration=narration, highlights=highlights[:3])
 
     def narrate_trends(self, user_id: str) -> TrendNarration:

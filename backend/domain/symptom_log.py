@@ -11,4 +11,7 @@ class SymptomLog:
     age: int
     ethnicity: str
     gender: str
+    bristol_type: int | None = None
+    stool_colour: str | None = None
+    input_mode: str = "tap"
     created_at: str = ""

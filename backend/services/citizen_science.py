@@ -12,16 +12,25 @@ class CitizenScience:
     def __init__(self, repo: SymptomRepository):
         self._repo = repo
 
-    def get_impact(self) -> dict:
+    def get_impact(self, min_age: int | None = None, max_age: int | None = None) -> dict:
         """
         Headline stats shown on the Citizen Science panel.
         Example: "1,532 women contributed data this week."
+        Optionally narrowed to an age band.
         """
-        return self._repo.get_community_impact()
+        return self._repo.get_community_impact(min_age, max_age)
 
-    def get_patterns(self, symptoms: list[str], ethnicity: str, gender: str) -> CommunityInsight:
+    def get_patterns(
+        self,
+        symptoms: list[str],
+        ethnicity: str,
+        gender: str,
+        min_age: int | None = None,
+        max_age: int | None = None,
+    ) -> CommunityInsight:
         """
-        Compare a user's symptoms against their demographic cohort.
+        Compare a user's symptoms against their demographic cohort, optionally
+        narrowed to an age band.
         Returns a CommunityInsight with count + percentage match.
         """
-        return self._repo.get_patterns(symptoms, ethnicity, gender)
+        return self._repo.get_patterns(symptoms, ethnicity, gender, min_age, max_age)

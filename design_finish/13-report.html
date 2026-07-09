@@ -3,175 +3,585 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GutCheck – Report</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
   --white:#FFFFFF;--border:#E4DFF0;
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum)}
-.screen{width:390px;height:844px;display:flex;flex-direction:column}
+body{width:100%;height:100dvh;overflow:hidden;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column}
 
 /* header */
-.header{padding:52px 24px 16px;flex-shrink:0}
-h1{font-size:22px;font-weight:900;margin-bottom:4px}
+.rpt-header{padding:clamp(20px,3.5vh,32px) clamp(24px,6vw,36px) 14px;flex-shrink:0}
+h1{font-size:clamp(17px,5vw,22px);font-weight:900;margin-bottom:4px}
 .sub{font-size:13px;color:var(--plum-muted);font-weight:500}
 
-/* scroll */
-.body{flex:1;overflow:hidden;padding:0 24px;display:flex;flex-direction:column;gap:14px}
+/* content area */
+.content-area{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
 
-/* report preview card */
-.report-preview{background:var(--white);border-radius:20px;padding:20px;box-shadow:0 2px 14px rgba(58,36,67,0.08);border:1px solid var(--border)}
-.report-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-.report-logo{display:flex;align-items:center;gap:8px}
-.report-logo-mark{width:28px;height:28px}
-.report-logo-text{font-size:15px;font-weight:900;color:var(--sage-dark)}
-.report-date{font-size:12px;color:var(--plum-muted);font-weight:600}
+/* views */
+.view{flex:1;overflow-y:auto;padding:4px clamp(24px,6vw,36px) 16px;display:flex;flex-direction:column;gap:14px}
+.view.hidden{display:none}
 
-.report-section{margin-bottom:14px}
-.report-section:last-child{margin-bottom:0}
-.report-section-title{font-size:11.5px;font-weight:700;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px}
-.report-section-body{font-size:13.5px;line-height:1.65;color:var(--plum)}
-.report-section-body p{margin-bottom:6px}
-.report-section-body p:last-child{margin-bottom:0}
-
-.symptom-tag{display:inline-block;padding:4px 10px;background:var(--sage-pale);color:var(--sage-dark);border-radius:99px;font-size:12px;font-weight:700;margin:3px 3px 3px 0}
-.symptom-tag.notable{background:var(--marigold-pale);color:var(--marigold)}
-
-/* gus summary note */
-.gus-note{background:var(--sage-pale);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(127,182,164,0.2)}
-.gus-note-avatar{width:36px;height:36px;flex-shrink:0}
-.gus-note-text{font-size:13.5px;line-height:1.6;color:var(--sage-dark);font-weight:600}
-
-/* report period toggle */
-.period-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.period-chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--plum-muted)}
+/* time range chips */
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.period-chip{padding:8px 16px;border-radius:99px;border:1.5px solid var(--border);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--plum-muted);background:var(--white);transition:all .15s;white-space:nowrap}
 .period-chip.active{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
 
-/* actions */
-.actions{display:flex;flex-direction:column;gap:10px;flex-shrink:0;padding:0 24px 16px}
-.btn-primary{width:100%;padding:16px;background:var(--marigold);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(232,147,10,0.28)}
-.btn-secondary{width:100%;padding:15px;background:var(--white);color:var(--plum);border:1.5px solid var(--border);border-radius:16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-secondary.sage{background:var(--sage-pale);border-color:var(--sage-light);color:var(--sage-dark)}
-.action-row{display:flex;gap:10px}
-.action-row .btn-secondary{flex:1;font-size:14px}
+/* explanation card */
+.explain-card{background:var(--sage-pale);border-radius:16px;padding:16px 18px;border:1px solid rgba(127,182,164,0.25);display:flex;gap:12px;align-items:flex-start}
+.explain-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.explain-text{font-size:14px;line-height:1.6;color:var(--sage-dark);font-weight:600}
 
-.actions-label{font-size:11.5px;color:var(--plum-muted);text-align:center;font-weight:500}
-.gp-prompt{background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--plum-muted);line-height:1.5;margin-top:-4px}
-.gp-prompt a{color:var(--sage-dark);font-weight:700;text-decoration:none}
+/* primary button */
+.btn-primary{width:100%;padding:16px;background:var(--sage-dark);color:var(--white);border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* secondary button */
+.btn-secondary{width:100%;padding:15px;background:var(--white);color:var(--plum);border:1.5px solid var(--border);border-radius:16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* report card */
+.report-card{background:var(--white);border-radius:20px;padding:20px;box-shadow:0 2px 14px rgba(58,36,67,0.08);border:1px solid var(--border)}
+.rc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.rc-wordmark{font-size:15px;font-weight:900;color:var(--sage-dark)}
+.rc-daterange{font-size:12px;color:var(--plum-muted);font-weight:600}
+.rc-section{margin-bottom:14px}
+.rc-section:last-child{margin-bottom:0}
+.rc-label{font-size:10.5px;font-weight:800;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px}
+.rc-body{font-size:13.5px;line-height:1.75;color:var(--plum)}
+
+/* share confirmation */
+.share-confirm{display:none;align-items:center;justify-content:center;gap:8px;padding:15px 20px;background:var(--sage-pale);border:1.5px solid var(--sage);border-radius:16px;font-size:14.5px;font-weight:700;color:var(--sage-dark)}
+.share-confirm.show{display:flex}
+
+/* footer note */
+.footer-note{font-size:12px;color:var(--plum-muted);text-align:center;font-weight:500;line-height:1.55;padding:0 8px}
+
+/* GP overlay */
+#gp-view{position:absolute;inset:0;background:var(--cream);overflow-y:auto;display:none;flex-direction:column;gap:16px;padding:16px clamp(24px,6vw,36px) 28px;z-index:10}
+#gp-view.open{display:flex}
+.gp-back{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--plum-muted);background:none;border:none;font-family:'Nunito',sans-serif;padding:0;cursor:pointer;flex-shrink:0}
+.gp-explain{background:var(--sage-pale);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.6;color:var(--sage-dark);font-weight:600;border:1px solid rgba(127,182,164,0.25)}
+.gp-field{display:flex;flex-direction:column;gap:6px}
+.gp-label{font-size:11px;font-weight:800;color:var(--plum-muted);text-transform:uppercase;letter-spacing:0.4px}
+.gp-input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:15px;color:var(--plum);background:var(--white);outline:none;transition:border-color .15s}
+.gp-input::placeholder{color:var(--plum-muted)}
+.gp-input:focus{border-color:var(--sage)}
+.gp-warn{font-size:12.5px;color:#C0392B;font-weight:600;display:none;margin-top:-4px}
+.gp-warn.show{display:block}
 
 /* tab bar */
-.tab-bar{height:80px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
+.tab-bar{height:clamp(60px,9vh,80px);background:var(--white);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:10px 0 0;flex-shrink:0;box-shadow:0 -2px 12px rgba(58,36,67,0.05)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:2px}
 .tab-icon-wrap{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:10px}
 .tab.active .tab-icon-wrap{background:var(--sage-pale)}
 .tab-label{font-size:10.5px;font-weight:700;color:var(--plum-muted)}
 .tab.active .tab-label{color:var(--sage-dark)}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   WARM PAPER + INK THEME — colours, weights, borders, depth only.
+   Layout, spacing, copy, icons, font-family, and JS: unchanged.
+═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Root token overrides ── */
+:root{
+  --plum:          #0f6b5c;
+  --plum-muted:    #6b6250;
+  --sage:          #3F6B4A;
+  --sage-dark:     #3F6B4A;
+  --sage-light:    #3F6B4A;
+  --sage-pale:     #faf6f0;
+  --marigold:      #3F6B4A;
+  --marigold-pale: #faf6f0;
+  --cream:         #faf6f0;
+  --white:         #faf6f0;
+  --border:        #ddd4c0;
+  --sand:          #faf6f0;
+}
+
+/* ── 2. Page background and text ── */
+body{
+  background: #faf6f0 !important;
+  color: #0f6b5c !important;
+}
+.screen{ background: #faf6f0 !important; }
+
+/* ── 3. Cards — flat 1px border, same background as page, 8px radius ── */
+.card,.field-card,.today-card,.week-card,.report-card,.explain-card,
+.consist-card,.streak-section,.streak-banner,.belong-banner,
+.privacy-banner,.confirm-card,.gus-bubble,.sym-chips,
+.acct-header,.strength-card,.insight-card,.stat-cell{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+/* share-confirm: subtle tint to signal a completed action */
+.share-confirm{
+  background: #eaf0e8 !important;
+  border: 1px solid #3F6B4A !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+
+/* ── 4. Header bands ── */
+.hero,.gus-strip{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+.acct-header{
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+
+/* ── 5. Tab bar ── */
+.tab-bar{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.tab-label{color:#6b6250 !important;font-weight:700 !important;}
+.tab.active .tab-label{color:#0f6b5c !important;font-weight:800 !important;}
+.tab-icon-wrap svg path,.tab-icon-wrap svg polyline,.tab-icon-wrap svg circle{stroke:#3F6B4A !important;}
+.tab.active .tab-icon-wrap svg path,
+.tab.active .tab-icon-wrap svg polyline,
+.tab.active .tab-icon-wrap svg circle{stroke:#0f6b5c !important;}
+.tab.active .tab-icon-wrap{background:transparent !important;}
+
+/* ── 6. Primary buttons ── */
+.btn-primary,.save-btn,.done-btn,.log-now-btn,.confirm-yes,
+button.btn-save,#generate-btn,#share-btn,#gp-save-btn,#gp-save,#ec-save{
+  background: #0f6b5c !important;
+  color: #faf6f0 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* ── 7. Secondary / ghost buttons ── */
+.btn-ghost,.btn-secondary,.confirm-no,.overlay-back,
+.gp-back,.add-btn,.back-btn,.btn-outline{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.btn-outline.next{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+}
+.edu-btn,.voice-btn{
+  background: rgba(250,246,240,0.15) !important;
+  border: 1px solid rgba(250,246,240,0.4) !important;
+  color: #faf6f0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.quick-fill{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+.quick-fill svg path{stroke:#6b6250 !important;}
+
+/* ── 8. Input fields ── */
+.input,.gp-input,.hw-input,.hw-input-sm,.form-input,
+.text-input,.detail-input,.chat-text{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.name-input{background:transparent !important;border:none !important;color:#0f6b5c !important;}
+.range-select{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+}
+.input::placeholder,.gp-input::placeholder,.hw-input::placeholder,
+.hw-input-sm::placeholder,.name-input::placeholder,.form-input::placeholder,
+.text-input::placeholder,.detail-input::placeholder,.chat-text::placeholder{
+  color: #6b6250 !important;
+}
+.input:focus,.gp-input:focus,.form-input:focus,.detail-input:focus{
+  border-color: #3F6B4A !important;
+  box-shadow: none !important;
+}
+
+/* ── 9. Mode / timeline tab toggles — underline selected state ── */
+.tab-toggle,.mode-toggle{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab,.mode-btn{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  color: #6b6250 !important;
+  font-weight: 700 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab.active,.mode-btn.active{
+  color: #0f6b5c !important;
+  font-weight: 800 !important;
+  border-bottom: 2px solid #0f6b5c !important;
+  background: transparent !important;
+}
+.filter-count{background:#0f6b5c !important;color:#faf6f0 !important;}
+
+/* ── 10. Chips — unselected: flat, no fill ── */
+.period-chip,.chip,.eth-chip,.unit-btn,.sym-chip,
+.sev-btn,.weight-btn,.sex-opt,.toggle-opt,.filter-btn{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  box-shadow: none !important;
+}
+.sex-opt-label,.toggle-opt-label,.mood-label,.btype-num,.swatch-label{color:#6b6250 !important;}
+
+/* ── 11. Chips — selected: outline only, no fill ── */
+.period-chip.active,.chip.active,.eth-chip.active,.unit-btn.active,
+.sym-chip.active,.sev-btn.active,.weight-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+.sex-opt.selected,.toggle-opt.active,.btype.active,.mood-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+}
+.sex-opt.selected .sex-opt-label,.toggle-opt.active .toggle-opt-label{
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+
+/* ── 12. Switches ── */
+.switch{background:#3F6B4A !important;}
+.switch.off{background:#ddd4c0 !important;}
+.switch-thumb,.toggle-thumb{background:#faf6f0 !important;}
+.toggle-switch{background:#ddd4c0 !important;}
+.toggle-switch.on{background:#3F6B4A !important;}
+
+/* ── 13. Progress bars ── */
+.progress-bar,.strength-bar-wrap,.completeness-bar-wrap{background:#ddd4c0 !important;}
+.progress-fill,.strength-fill,#strength-fill,.completeness-fill{background:#0f6b5c !important;}
+
+/* ── 14. Pips ── */
+.pip{background:#ddd4c0 !important;}
+.pip.done{background:#0f6b5c !important;}
+.pip.today{background:#3F6B4A !important;}
+
+/* ── 15. Day dots / week circles ── */
+.day-dot{background:#ddd4c0 !important;color:#6b6250 !important;}
+.day-dot.logged{background:#0f6b5c !important;color:#faf6f0 !important;}
+.day-dot.today{background:#3F6B4A !important;color:#faf6f0 !important;}
+.day-circle.logged{background:#0f6b5c !important;}
+.day-circle.empty{background:#faf6f0 !important;border-color:#ddd4c0 !important;}
+.day-circle.today-pending{background:#faf6f0 !important;border-color:#3F6B4A !important;}
+.today-dot{background:#3F6B4A !important;}
+
+/* ── 16. Community bars ── */
+.rank-bar-wrap,.freq-bar-wrap{background:#ddd4c0 !important;}
+.rank-bar,.freq-bar{background:#0f6b5c !important;}
+.stat-big,.streak-num{color:#0f6b5c !important;}
+
+/* ── 17. List-style rows — bottom divider only, no box ── */
+.missing-item,.edu-item,.freq-row,.rank-row,.notif-row,.detail-row,.profile-row{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.or-line,.notif-divider{background:#ddd4c0 !important;}
+.detail-header{border-bottom:1px solid #ddd4c0 !important;}
+.rc-head{border-bottom-color:#ddd4c0 !important;}
+.consist-stat+.consist-stat{border-left-color:#ddd4c0 !important;}
+
+/* ── 18. "Did you know" — single high-contrast block, stays dark ── */
+.edu-banner{
+  background: #0f6b5c !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.edu-banner .edu-label,.edu-banner .edu-title,
+.edu-banner p,.edu-banner span{color:#faf6f0 !important;}
+.edu-banner .edu-btn{
+  background: rgba(250,246,240,0.15) !important;
+  color: #faf6f0 !important;
+  border: 1px solid rgba(250,246,240,0.35) !important;
+  border-radius: 8px !important;
+}
+
+/* ── 19. Insight card ── */
+.insight-card{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.insight-text{color:#0f6b5c !important;}
+.insight-sub{color:#6b6250 !important;}
+
+/* ── 20. Chat bubbles and input area ── */
+.bubble.lumi{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  box-shadow: none !important;
+}
+.bubble.user{background:#0f6b5c !important;color:#faf6f0 !important;border:none !important;}
+.chat-input-area,.input-area{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.chat-send,.send-btn{background:#0f6b5c !important;border-radius:8px !important;}
+.chat-mic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;border-radius:8px !important;}
+.msg-av{background:#3F6B4A !important;}
+
+/* ── 21. Symptom grid ── */
+.sym-cell{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.sym-cell.logged{background:#faf6f0 !important;border:1.5px solid #0f6b5c !important;}
+.sym-label{color:#0f6b5c !important;}
+.sym-cell.logged .sym-label{color:#0f6b5c !important;font-weight:700 !important;}
+.req-tag{background:#3F6B4A !important;color:#faf6f0 !important;}
+
+/* ── 22. Detail view ── */
+.detail-view{background:#faf6f0 !important;border-top:1px solid #ddd4c0 !important;}
+.detail-title{color:#0f6b5c !important;}
+.detail-back,.sec{color:#3F6B4A !important;}
+.tag{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+.tag-x{color:#6b6250 !important;}
+
+/* ── 23. Overlays / form sheets ── */
+.overlay,#gp-view,#gp-overlay,#ec-overlay{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── 24. GP explain box ── */
+.gp-explain{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+
+/* ── 25. Consist card internals ── */
+.consist-nums{background:transparent !important;border:none !important;}
+.consist-num{color:#0f6b5c !important;}
+.consist-label,.consist-nudge{color:#6b6250 !important;}
+
+/* ── 26. Learn More icons ── */
+.edu-icon{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  border-radius: 8px !important;
+}
+.edu-icon svg path,.edu-icon svg rect,.edu-icon svg circle{stroke:#3F6B4A !important;}
+.status-icon{background:#faf6f0 !important;}
+
+/* ── 27. Register / onboarding ── */
+.logo-text{color:#0f6b5c !important;}
+.optional-badge{background:#faf6f0 !important;color:#6b6250 !important;border:1px solid #ddd4c0 !important;}
+.dot{background:#ddd4c0 !important;}
+.dot.active{background:#0f6b5c !important;}
+/* remove decorative background circles */
+.bg-circle-1,.bg-circle-2{opacity:0 !important;}
+.avatar,.profile-pic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+
+/* meet-Lumi speech bubble */
+.bubble:not(.lumi):not(.user){
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.bubble::before{border-bottom-color:#ddd4c0 !important;}
+.bubble-text{color:#6b6250 !important;}
+.bubble-text strong,.bubble-name{color:#0f6b5c !important;}
+.gus-bubble::after{border-top-color:#faf6f0 !important;}
+
+/* slides */
+.slide-title{color:#0f6b5c !important;}
+.slide-label,.slide-body{color:#6b6250 !important;}
+
+/* ── 28. Key text overrides ── */
+h1,h2,h3{color:#0f6b5c !important;}
+.notif-text,.missing-label,.profile-name,.status-headline,
+.streak-headline,.greeting-big,.rc-wordmark,.overlay-title,
+.detail-title,.edu-title{color:#0f6b5c !important;}
+.belong-text,.belong-text span,.privacy-text strong{color:#0f6b5c !important;}
+.greeting-small,.greeting,.subtext{color:#3F6B4A !important;}
+.footer p,.footer a{color:#6b6250 !important;}
+.login-row{color:#6b6250 !important;}
+.login-row a{color:#3F6B4A !important;}
+.form-warn,.gp-warn,.blood-warn{color:#c0392b !important;}
+.strength-pct,.completeness-pct{color:#0f6b5c !important;}
+.card-title{color:#6b6250 !important;}
+.card-title-icon{color:#3F6B4A !important;}
+.gus-name{color:#0f6b5c !important;}
+.confirm-title{color:#3F6B4A !important;}
+.explain-text,.gp-explain p{color:#6b6250 !important;}
+.belong-icon{color:#3F6B4A !important;}
+
+/* ── 29. SVG icons — default accent, active ink ── */
+.filter-btn svg path,.filter-chevron path{stroke:#3F6B4A !important;}
+.tab-icon-wrap svg path{stroke:#3F6B4A !important;}
+
+/* ── 30. Slider ── */
+.slider::-webkit-slider-thumb{background:#0f6b5c !important;border-color:#ddd4c0 !important;}
+
+/* ── 31. Warning / error text ── */
+.form-warn{color:#c0392b !important;}
+
 </style>
 </head>
 <body>
 <div class="screen">
-  <div class="header">
+
+  <!-- persistent header -->
+  <div class="rpt-header">
     <h1>Your GP report</h1>
-    <p class="sub">Clear, honest, and ready for your GP.</p>
+    <p class="sub" id="header-sub">Clear, honest, and ready for your GP.</p>
   </div>
 
-  <div class="body">
-    <!-- Period selector -->
-    <div class="period-row">
-      <div class="period-chip">Last 7 days</div>
-      <div class="period-chip active">Last 14 days</div>
-      <div class="period-chip">Last month</div>
-      <div class="period-chip">Custom</div>
+  <!-- content area -->
+  <div class="content-area">
+
+    <!-- ── PRE-GENERATION VIEW ── -->
+    <div class="view" id="pre-view">
+      <div class="chip-row">
+        <div class="period-chip" data-val="7">Last 7 days</div>
+        <div class="period-chip active" data-val="14">Last 14 days</div>
+        <div class="period-chip" data-val="30">Last month</div>
+        <div class="period-chip" data-val="custom">Custom</div>
+      </div>
+
+      <div class="explain-card">
+        <div class="explain-icon">🌿</div>
+        <div class="explain-text">Pick a time range, and Lumi will put together a clear summary of what is worth mentioning to your doctor.</div>
+      </div>
+
+      <button class="btn-primary" id="generate-btn">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 1.5v3M8.5 12.5v3M1.5 8.5h3M12.5 8.5h3M3.7 3.7l2 2M11.3 11.3l2 2M13.3 3.7l-2 2M5.7 11.3l-2 2" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>
+        Generate GP letter
+      </button>
     </div>
 
-    <!-- Lumni note -->
-    <div class="gus-note">
-      <img class="gus-note-avatar" src="assets/lumi-face.svg" style="object-fit:contain;border-radius:50%;flex-shrink:0;">
-      <div class="gus-note-text">Your report covers 14 days. Lumni has picked out the things most worth mentioning to your doctor.</div>
-    </div>
+    <!-- ── REPORT VIEW ── -->
+    <div class="view hidden" id="report-view">
 
-    <!-- Report preview -->
-    <div class="report-preview">
-      <div class="report-header">
-        <div class="report-logo">
-          <img class="report-logo-mark" src="assets/lumi-face.svg" style="object-fit:contain;">
-          <div class="report-logo-text">GutCheck</div>
+      <div class="report-card">
+        <div class="rc-head">
+          <div class="rc-wordmark">GutCheck</div>
+          <div class="rc-daterange" id="rc-date"></div>
         </div>
-        <div class="report-date">25 Jun – 8 Jul 2026</div>
-      </div>
-
-      <div class="report-section">
-        <div class="report-section-title">Patient</div>
-        <div class="report-section-body">
-          <p>Priya Sharma, Female, age 34. Non-smoker. South Asian background. No known family history of colon cancer.</p>
+        <div class="rc-section">
+          <div class="rc-label">Patient</div>
+          <div class="rc-body" id="rc-patient"></div>
+        </div>
+        <div class="rc-section">
+          <div class="rc-label">Summary</div>
+          <div class="rc-body" id="rc-summary"></div>
         </div>
       </div>
 
-      <div class="report-section">
-        <div class="report-section-title">Symptoms logged</div>
-        <div class="report-section-body">
-          <span class="symptom-tag notable">🩸 Blood — 2 days</span>
-          <span class="symptom-tag">💨 Bloating — 9 days</span>
-          <span class="symptom-tag">😖 Pain — 7 days</span>
-          <span class="symptom-tag">😴 Fatigue — 4 days</span>
-        </div>
+      <div class="share-confirm" id="share-confirm">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M2.5 8.5l4.5 4.5 8-8" stroke="#0F6B5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="share-confirm-text">Shared with your GP.</span>
       </div>
 
-      <div class="report-section">
-        <div class="report-section-title">Summary</div>
-        <div class="report-section-body">
-          <p>The patient logged consistently over 14 days. Bloating was the most frequent symptom, present on 9 of 14 days, rated mild to moderate. Abdominal pain was noted on 7 days, typically mild.</p>
-          <p>Blood was observed on 2 separate days (26 June and 5 July). Stool type was predominantly Bristol Type 3-4.</p>
-        </div>
-      </div>
+      <button class="btn-primary" id="share-btn">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M3.5 8.5h10M9 4l4.5 4.5L9 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Share with GP
+      </button>
 
-      <div class="report-section">
-        <div class="report-section-title">Patient note</div>
-        <div class="report-section-body">
-          <p>The blood episodes were noticed in the morning. No nausea or weight change reported during this period.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Actions -->
-  <div class="actions">
-    <button class="btn-primary">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M9 4l5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Share with my GP
-    </button>
-    <div class="gp-prompt">No GP email saved yet. <a href="#">Add your GP's details</a> to share in one tap.</div>
-    <div class="action-row">
-      <button class="btn-secondary">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 8l4 4 4-4" stroke="#3A2443" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 14h12" stroke="#3A2443" stroke-width="2" stroke-linecap="round"/></svg>
+      <button class="btn-secondary" id="download-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 8l4 4 4-4" stroke="#3A2443" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 14h12" stroke="#3A2443" stroke-width="1.8" stroke-linecap="round"/></svg>
         Download PDF
       </button>
-      <button class="btn-secondary sage">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 0010 0M8 3v10M5 6l3-3 3 3" stroke="#0F6B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Copy link
-      </button>
-    </div>
-    <div class="actions-label">Always up to date. It reflects everything you have shared with Lumni.</div>
-  </div>
 
-  <!-- Tab bar -->
-  <div class="tab-bar">
-    <div class="tab">
-      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H14v-5h-4v5H4a1 1 0 01-1-1V9.5z" stroke="#8A7595" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
-      <span class="tab-label">Home</span>
+      <div class="footer-note">Always up to date. It reflects everything you have shared with Lumi.</div>
     </div>
+
+    <!-- ── GP DETAILS OVERLAY ── -->
+    <div id="gp-view">
+      <button class="gp-back" id="gp-back">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M10.5 4l-5.5 4.5 5.5 4.5" stroke="#8A7595" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to report
+      </button>
+
+      <div class="gp-explain">
+        We need your GP's details before the report can be sent directly. This only takes a moment, and you can share as soon as it is saved.
+      </div>
+
+      <div class="gp-field">
+        <div class="gp-label">GP name</div>
+        <input class="gp-input" id="gp-name-input" type="text" placeholder="e.g. Dr Sarah Ahmed">
+      </div>
+
+      <div class="gp-field">
+        <div class="gp-label">GP email</div>
+        <input class="gp-input" id="gp-email-input" type="email" placeholder="e.g. surgery@nhspractice.co.uk">
+      </div>
+
+      <div class="gp-warn" id="gp-warn">Please fill in both fields before saving.</div>
+
+      <button class="btn-primary" id="gp-save-btn">Save and share report</button>
+    </div>
+
+  </div><!-- /content-area -->
+
+  <!-- tab bar -->
+  <div class="tab-bar">
     <div class="tab">
       <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 4v14M4 11h14" stroke="#8A7595" stroke-width="2" stroke-linecap="round"/></svg></div>
       <span class="tab-label">Log</span>
-    </div>
-    <div class="tab">
-      <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 5.5a2.5 2.5 0 012.5-2.5h9A2.5 2.5 0 0118 5.5v6A2.5 2.5 0 0115.5 14H10l-3.5 3V14H6.5A2.5 2.5 0 014 11.5v-6z" stroke="#8A7595" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-      <span class="tab-label">Chat</span>
     </div>
     <div class="tab">
       <div class="tab-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polyline points="3,16 8,10 12,13 17,6 21,9" stroke="#8A7595" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
@@ -186,6 +596,9 @@ h1{font-size:22px;font-weight:900;margin-bottom:4px}
       <span class="tab-label">Account</span>
     </div>
   </div>
-</div>
-<script src="assets/app.js"></script></body>
+
+</div><!-- /screen -->
+<script src="assets/app.js"></script>
+
+</body>
 </html>

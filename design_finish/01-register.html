@@ -3,18 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GutCheck – Register</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --cream:#FAF6F0;--sage:#7FB6A4;--sage-light:#AED0C8;--sage-pale:#E6F3F0;--sage-dark:#0F6B5C;
-  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#E8930A;--marigold-pale:#FDF1DC;
+  --plum:#3A2443;--plum-muted:#8A7595;--marigold:#0F6B5C;--marigold-pale:#FDF1DC;
   --sand:#EDE8DC;--white:#FFFFFF;--border:#E4DFF0;--card-shadow:0 2px 12px rgba(58,36,67,0.07);
 }
-body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--plum);position:relative}
-.screen{width:390px;height:844px;display:flex;flex-direction:column;overflow:hidden}
+body{width:100%;min-height:100dvh;background:var(--sand,#EDE8DC);display:flex;justify-content:center;font-family:'Nunito',sans-serif;color:var(--plum)}
+.screen{width:100%;max-width:430px;min-height:100dvh;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;overflow:hidden}
 
 /* hero */
 .hero{height:220px;background:var(--sage-pale);border-radius:0 0 36px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
@@ -24,14 +24,14 @@ body{width:390px;height:844px;overflow:hidden;background:var(--cream);font-famil
 .hero-sub{font-size:13px;color:var(--sage);font-weight:600;letter-spacing:0.2px}
 
 /* body */
-.body{flex:1;padding:28px 28px 0;display:flex;flex-direction:column;overflow:hidden}
+.body{flex:1;padding:clamp(24px,6vw,36px) clamp(24px,6vw,36px) 0;display:flex;flex-direction:column;overflow-y:auto}
 h1{font-size:22px;font-weight:800;margin-bottom:4px}
 .sub{font-size:13.5px;color:var(--plum-muted);margin-bottom:24px;line-height:1.5}
 .field{margin-bottom:14px}
 label{display:block;font-size:12.5px;font-weight:700;color:var(--plum);margin-bottom:6px;letter-spacing:0.1px}
-.input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:15px;line-height:1.35;min-height:48px;color:var(--plum);background:var(--white);outline:none;appearance:none}
+.input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:15px;color:var(--plum);background:var(--white);outline:none;appearance:none}
 .input::placeholder{color:var(--plum-muted)}
-.input-focused{border-color:var(--sage-dark);border-bottom-width:2px;box-shadow:0 0 0 1px rgba(15,107,92,0.12),inset 0 -1px 0 rgba(15,107,92,0.25)}
+.input-focused{border-color:var(--sage)}
 .pw-hint{font-size:11.5px;color:var(--plum-muted);margin-top:5px}
 
 .btn{width:100%;padding:15px;border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .15s}
@@ -48,13 +48,411 @@ label{display:block;font-size:12.5px;font-weight:700;color:var(--plum);margin-bo
 .footer{margin-top:auto;padding:16px 28px 28px;text-align:center}
 .footer p{font-size:11px;color:var(--plum-muted);line-height:1.6}
 .footer a{color:var(--plum-muted);text-decoration:underline}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   WARM PAPER + INK THEME — colours, weights, borders, depth only.
+   Layout, spacing, copy, icons, font-family, and JS: unchanged.
+═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Root token overrides ── */
+:root{
+  --plum:          #0f6b5c;
+  --plum-muted:    #6b6250;
+  --sage:          #3F6B4A;
+  --sage-dark:     #3F6B4A;
+  --sage-light:    #3F6B4A;
+  --sage-pale:     #faf6f0;
+  --marigold:      #3F6B4A;
+  --marigold-pale: #faf6f0;
+  --cream:         #faf6f0;
+  --white:         #faf6f0;
+  --border:        #ddd4c0;
+  --sand:          #faf6f0;
+}
+
+/* ── 2. Page background and text ── */
+body{
+  background: #faf6f0 !important;
+  color: #0f6b5c !important;
+}
+.screen{ background: #faf6f0 !important; }
+
+/* ── 3. Cards — flat 1px border, same background as page, 8px radius ── */
+.card,.field-card,.today-card,.week-card,.report-card,.explain-card,
+.consist-card,.streak-section,.streak-banner,.belong-banner,
+.privacy-banner,.confirm-card,.gus-bubble,.sym-chips,
+.acct-header,.strength-card,.insight-card,.stat-cell{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+/* share-confirm: subtle tint to signal a completed action */
+.share-confirm{
+  background: #eaf0e8 !important;
+  border: 1px solid #3F6B4A !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+
+/* ── 4. Header bands ── */
+.hero,.gus-strip{
+  background: #faf6f0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+.acct-header{
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+}
+
+/* ── 5. Tab bar ── */
+.tab-bar{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.tab-label{color:#6b6250 !important;font-weight:700 !important;}
+.tab.active .tab-label{color:#0f6b5c !important;font-weight:800 !important;}
+.tab-icon-wrap svg path,.tab-icon-wrap svg polyline,.tab-icon-wrap svg circle{stroke:#3F6B4A !important;}
+.tab.active .tab-icon-wrap svg path,
+.tab.active .tab-icon-wrap svg polyline,
+.tab.active .tab-icon-wrap svg circle{stroke:#0f6b5c !important;}
+.tab.active .tab-icon-wrap{background:transparent !important;}
+
+/* ── 6. Primary buttons ── */
+.btn-primary,.save-btn,.done-btn,.log-now-btn,.confirm-yes,
+button.btn-save,#generate-btn,#share-btn,#gp-save-btn,#gp-save,#ec-save{
+  background: #0f6b5c !important;
+  color: #faf6f0 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* ── 7. Secondary / ghost buttons ── */
+.btn-ghost,.btn-secondary,.confirm-no,.overlay-back,
+.gp-back,.add-btn,.back-btn,.btn-outline{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.btn-outline.next{
+  background: #faf6f0 !important;
+  border: 1px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+}
+.edu-btn,.voice-btn{
+  background: rgba(250,246,240,0.15) !important;
+  border: 1px solid rgba(250,246,240,0.4) !important;
+  color: #faf6f0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.quick-fill{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+.quick-fill svg path{stroke:#6b6250 !important;}
+
+/* ── 8. Input fields ── */
+.input,.gp-input,.hw-input,.hw-input-sm,.form-input,
+.text-input,.detail-input,.chat-text{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.name-input{background:transparent !important;border:none !important;color:#0f6b5c !important;}
+.range-select{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  border-radius: 8px !important;
+}
+.input::placeholder,.gp-input::placeholder,.hw-input::placeholder,
+.hw-input-sm::placeholder,.name-input::placeholder,.form-input::placeholder,
+.text-input::placeholder,.detail-input::placeholder,.chat-text::placeholder{
+  color: #6b6250 !important;
+}
+.input:focus,.gp-input:focus,.form-input:focus,.detail-input:focus{
+  border-color: #3F6B4A !important;
+  box-shadow: none !important;
+}
+
+/* ── 9. Mode / timeline tab toggles — underline selected state ── */
+.tab-toggle,.mode-toggle{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab,.mode-btn{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  color: #6b6250 !important;
+  font-weight: 700 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ttab.active,.mode-btn.active{
+  color: #0f6b5c !important;
+  font-weight: 800 !important;
+  border-bottom: 2px solid #0f6b5c !important;
+  background: transparent !important;
+}
+.filter-count{background:#0f6b5c !important;color:#faf6f0 !important;}
+
+/* ── 10. Chips — unselected: flat, no fill ── */
+.period-chip,.chip,.eth-chip,.unit-btn,.sym-chip,
+.sev-btn,.weight-btn,.sex-opt,.toggle-opt,.filter-btn{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  box-shadow: none !important;
+}
+.sex-opt-label,.toggle-opt-label,.mood-label,.btype-num,.swatch-label{color:#6b6250 !important;}
+
+/* ── 11. Chips — selected: outline only, no fill ── */
+.period-chip.active,.chip.active,.eth-chip.active,.unit-btn.active,
+.sym-chip.active,.sev-btn.active,.weight-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+.sex-opt.selected,.toggle-opt.active,.btype.active,.mood-btn.active{
+  background: #faf6f0 !important;
+  border: 1.5px solid #0f6b5c !important;
+}
+.sex-opt.selected .sex-opt-label,.toggle-opt.active .toggle-opt-label{
+  color: #0f6b5c !important;
+  font-weight: 700 !important;
+}
+
+/* ── 12. Switches ── */
+.switch{background:#3F6B4A !important;}
+.switch.off{background:#ddd4c0 !important;}
+.switch-thumb,.toggle-thumb{background:#faf6f0 !important;}
+.toggle-switch{background:#ddd4c0 !important;}
+.toggle-switch.on{background:#3F6B4A !important;}
+
+/* ── 13. Progress bars ── */
+.progress-bar,.strength-bar-wrap,.completeness-bar-wrap{background:#ddd4c0 !important;}
+.progress-fill,.strength-fill,#strength-fill,.completeness-fill{background:#0f6b5c !important;}
+
+/* ── 14. Pips ── */
+.pip{background:#ddd4c0 !important;}
+.pip.done{background:#0f6b5c !important;}
+.pip.today{background:#3F6B4A !important;}
+
+/* ── 15. Day dots / week circles ── */
+.day-dot{background:#ddd4c0 !important;color:#6b6250 !important;}
+.day-dot.logged{background:#0f6b5c !important;color:#faf6f0 !important;}
+.day-dot.today{background:#3F6B4A !important;color:#faf6f0 !important;}
+.day-circle.logged{background:#0f6b5c !important;}
+.day-circle.empty{background:#faf6f0 !important;border-color:#ddd4c0 !important;}
+.day-circle.today-pending{background:#faf6f0 !important;border-color:#3F6B4A !important;}
+.today-dot{background:#3F6B4A !important;}
+
+/* ── 16. Community bars ── */
+.rank-bar-wrap,.freq-bar-wrap{background:#ddd4c0 !important;}
+.rank-bar,.freq-bar{background:#0f6b5c !important;}
+.stat-big,.streak-num{color:#0f6b5c !important;}
+
+/* ── 17. List-style rows — bottom divider only, no box ── */
+.missing-item,.edu-item,.freq-row,.rank-row,.notif-row,.detail-row,.profile-row{
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.or-line,.notif-divider{background:#ddd4c0 !important;}
+.detail-header{border-bottom:1px solid #ddd4c0 !important;}
+.rc-head{border-bottom-color:#ddd4c0 !important;}
+.consist-stat+.consist-stat{border-left-color:#ddd4c0 !important;}
+
+/* ── 18. "Did you know" — single high-contrast block, stays dark ── */
+.edu-banner{
+  background: #0f6b5c !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.edu-banner .edu-label,.edu-banner .edu-title,
+.edu-banner p,.edu-banner span{color:#faf6f0 !important;}
+.edu-banner .edu-btn{
+  background: rgba(250,246,240,0.15) !important;
+  color: #faf6f0 !important;
+  border: 1px solid rgba(250,246,240,0.35) !important;
+  border-radius: 8px !important;
+}
+
+/* ── 19. Insight card ── */
+.insight-card{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.insight-text{color:#0f6b5c !important;}
+.insight-sub{color:#6b6250 !important;}
+
+/* ── 20. Chat bubbles and input area ── */
+.bubble.lumi{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #0f6b5c !important;
+  box-shadow: none !important;
+}
+.bubble.user{background:#0f6b5c !important;color:#faf6f0 !important;border:none !important;}
+.chat-input-area,.input-area{
+  background: #faf6f0 !important;
+  border-top: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.chat-send,.send-btn{background:#0f6b5c !important;border-radius:8px !important;}
+.chat-mic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;border-radius:8px !important;}
+.msg-av{background:#3F6B4A !important;}
+
+/* ── 21. Symptom grid ── */
+.sym-cell{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+.sym-cell.logged{background:#faf6f0 !important;border:1.5px solid #0f6b5c !important;}
+.sym-label{color:#0f6b5c !important;}
+.sym-cell.logged .sym-label{color:#0f6b5c !important;font-weight:700 !important;}
+.req-tag{background:#3F6B4A !important;color:#faf6f0 !important;}
+
+/* ── 22. Detail view ── */
+.detail-view{background:#faf6f0 !important;border-top:1px solid #ddd4c0 !important;}
+.detail-title{color:#0f6b5c !important;}
+.detail-back,.sec{color:#3F6B4A !important;}
+.tag{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+.tag-x{color:#6b6250 !important;}
+
+/* ── 23. Overlays / form sheets ── */
+.overlay,#gp-view,#gp-overlay,#ec-overlay{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── 24. GP explain box ── */
+.gp-explain{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  color: #6b6250 !important;
+  border-radius: 8px !important;
+}
+
+/* ── 25. Consist card internals ── */
+.consist-nums{background:transparent !important;border:none !important;}
+.consist-num{color:#0f6b5c !important;}
+.consist-label,.consist-nudge{color:#6b6250 !important;}
+
+/* ── 26. Learn More icons ── */
+.edu-icon{
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  border-radius: 8px !important;
+}
+.edu-icon svg path,.edu-icon svg rect,.edu-icon svg circle{stroke:#3F6B4A !important;}
+.status-icon{background:#faf6f0 !important;}
+
+/* ── 27. Register / onboarding ── */
+.logo-text{color:#0f6b5c !important;}
+.optional-badge{background:#faf6f0 !important;color:#6b6250 !important;border:1px solid #ddd4c0 !important;}
+.dot{background:#ddd4c0 !important;}
+.dot.active{background:#0f6b5c !important;}
+/* remove decorative background circles */
+.bg-circle-1,.bg-circle-2{opacity:0 !important;}
+.avatar,.profile-pic{background:#faf6f0 !important;border:1px solid #ddd4c0 !important;}
+
+/* meet-Lumi speech bubble */
+.bubble:not(.lumi):not(.user){
+  background: #faf6f0 !important;
+  border: 1px solid #ddd4c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.bubble::before{border-bottom-color:#ddd4c0 !important;}
+.bubble-text{color:#6b6250 !important;}
+.bubble-text strong,.bubble-name{color:#0f6b5c !important;}
+.gus-bubble::after{border-top-color:#faf6f0 !important;}
+
+/* slides */
+.slide-title{color:#0f6b5c !important;}
+.slide-label,.slide-body{color:#6b6250 !important;}
+
+/* ── 28. Key text overrides ── */
+h1,h2,h3{color:#0f6b5c !important;}
+.notif-text,.missing-label,.profile-name,.status-headline,
+.streak-headline,.greeting-big,.rc-wordmark,.overlay-title,
+.detail-title,.edu-title{color:#0f6b5c !important;}
+.belong-text,.belong-text span,.privacy-text strong{color:#0f6b5c !important;}
+.greeting-small,.greeting,.subtext{color:#3F6B4A !important;}
+.footer p,.footer a{color:#6b6250 !important;}
+.login-row{color:#6b6250 !important;}
+.login-row a{color:#3F6B4A !important;}
+.form-warn,.gp-warn,.blood-warn{color:#c0392b !important;}
+.strength-pct,.completeness-pct{color:#0f6b5c !important;}
+.card-title{color:#6b6250 !important;}
+.card-title-icon{color:#3F6B4A !important;}
+.gus-name{color:#0f6b5c !important;}
+.confirm-title{color:#3F6B4A !important;}
+.explain-text,.gp-explain p{color:#6b6250 !important;}
+.belong-icon{color:#3F6B4A !important;}
+
+/* ── 29. SVG icons — default accent, active ink ── */
+.filter-btn svg path,.filter-chevron path{stroke:#3F6B4A !important;}
+.tab-icon-wrap svg path{stroke:#3F6B4A !important;}
+
+/* ── 30. Slider ── */
+.slider::-webkit-slider-thumb{background:#0f6b5c !important;border-color:#ddd4c0 !important;}
+
+/* ── 31. Warning / error text ── */
+.form-warn{color:#c0392b !important;}
+
 </style>
 </head>
 <body>
 <div class="screen">
   <div class="hero">
     <div class="logo-wrap">
-      <img class="logo-mark" src="assets/lumi-face.svg" style="object-fit:contain;">
+      <img class="logo-mark" src="assets/logo.png" style="object-fit:contain;">
       <div class="logo-text">GutCheck</div>
     </div>
     <div class="hero-sub">Listen. Understand. Support.</div>
@@ -70,8 +468,8 @@ label{display:block;font-size:12.5px;font-weight:700;color:var(--plum);margin-bo
     </div>
     <div class="field">
       <label>Password</label>
-      <input class="input input-focused" type="password" placeholder="At least 6 characters" value="">
-      <p class="pw-hint">Must be 6 or more characters.</p>
+      <input class="input input-focused" type="password" placeholder="At least 8 characters" value="">
+      <p class="pw-hint">Must be 8 or more characters.</p>
     </div>
 
     <button class="btn btn-primary">Create account</button>
@@ -83,7 +481,7 @@ label{display:block;font-size:12.5px;font-weight:700;color:var(--plum);margin-bo
       Continue with Google
     </button>
 
-    <p class="login-row">Already know us? <a href="14-sign-in.html">Log in</a></p>
+    <p class="login-row">Already know us? <a href="09-log-grid.html">Log in</a></p>
   </div>
 
   <div class="footer">
