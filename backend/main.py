@@ -580,10 +580,10 @@ if UI_DIR.exists():
 
     # design_finish/ is a flat set of named HTML pages, not a client-routed
     # SPA — there's no index.html shell to fall back to. "/" redirects to the
-    # sign-up page; any other path serves that exact file if it exists.
+    # sign-in page; any other path serves that exact file if it exists.
     @app.get("/")
     def serve_root():
-        return RedirectResponse(url="/01-register.html")
+        return RedirectResponse(url="/14-sign-in.html")
 
     @app.get("/{path:path}")
     def serve_page(path: str):
