@@ -65,23 +65,24 @@ GutCheck is one FastAPI service (`backend/`) backed by Supabase (Auth + Postgres
 with an LLM layer for chat, symptom extraction, trend narration and GP-report
 writing.
 
-**There are currently two frontend surfaces**, both talking to the same API:
+**There are two frontend surfaces; only one is deployed:**
 
 - **`design_finish/`** — static HTML/CSS/vanilla JS. No build step, no
-  framework. This is where active feature work has happened: every screen is
-  wired to the real API (no mocked data), and it is what a `python -m http.server`
-  style dev proxy serves during local development (see
-  [Local development](#local-development)).
-- **`ui/`** — the original React 19 + Vite + TypeScript scaffold. `render.yaml`
-  builds this and FastAPI serves the built output as static files in
-  production (see [Deployment](#deployment)). Bringing `ui/` to parity with
-  `design_finish/` is outstanding work, not yet done.
+  framework. This is where all active feature work has happened: every screen
+  is wired to the real API (no mocked data). `backend/main.py` serves it
+  directly (see [Deployment](#deployment)), and it's what a
+  `python -m http.server` style dev proxy serves during local development
+  (see [Local development](#local-development)).
+- **`ui/`** — the original React 19 + Vite + TypeScript scaffold. It exists in
+  the repo and still builds, but it is **not** part of the deploy path or
+  local dev workflow — it never reached parity with `design_finish/` and was
+  dropped in favour of shipping the static prototype directly.
 
 ```mermaid
 flowchart TB
     subgraph Frontend
-        DF[design_finish/ — static HTML+JS, actively developed]
-        UIR[ui/ — React+Vite+TS, deploy target]
+        DF[design_finish/ — static HTML+JS, served by FastAPI, deployed]
+        UIR[ui/ — React+Vite+TS scaffold, unused, not deployed]
     end
     subgraph Backend [FastAPI, backend/main.py]
         API[/api/* routes/]
@@ -98,7 +99,6 @@ flowchart TB
         SMTP[SMTP, GP report email]
     end
     DF --> API
-    UIR --> API
     API --> REPO --> DB
     DF -.Supabase JS client, direct.-> AUTH
     API --> SVC
@@ -184,11 +184,11 @@ backend/
   ingest.py                 rebuilds vector_db/ from knowledge-base/
   analysis/                 exploratory modules, not yet wired into main.py
 
-design_finish/              active static-HTML frontend (see Architecture)
+design_finish/              the deployed frontend — static HTML/JS, no build step
   assets/app.js               single shared script for every page
   01-register.html … 14-sign-in.html
 
-ui/                        React + Vite + TypeScript scaffold (deploy target)
+ui/                        React + Vite + TypeScript scaffold, unused, not deployed
 
 supabase/
   add_onboarding_columns.sql  the migration that must be run — see below
@@ -366,45 +366,25 @@ reuse the old one.
 
 ### Frontend — design_finish/ (the actively developed surface)
 
-`design_finish/` has no build step and no dev server of its own; serve it with
-any static file server that also proxies `/api/*` to the backend (its fetch
-calls use relative paths, e.g. `fetch("/api/symptoms")`). A minimal example:
-
-```python
-# serve_design_finish.py
-import http.server, socketserver, urllib.request
-
-ROOT, BACKEND, PORT = "design_finish", "http://127.0.0.1:8000", 5500
-
-class Handler(http.server.SimpleHTTPRequestHandler):
-    def __init__(self, *a, **kw): super().__init__(*a, directory=ROOT, **kw)
-    def do_GET(self):
-        if self.path.startswith("/api/"): return self._proxy()
-        super().do_GET()
-    do_POST = do_PUT = do_DELETE = lambda self: self._proxy()
-    def _proxy(self):
-        req = urllib.request.Request(BACKEND + self.path, method=self.command,
-            data=self.rfile.read(int(self.headers.get("Content-Length", 0)) or 0) or None)
-        with urllib.request.urlopen(req) as r:
-            self.send_response(r.status); self.end_headers(); self.wfile.write(r.read())
-
-socketserver.TCPServer.allow_reuse_address = True
-with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as httpd:
-    print(f"http://localhost:{PORT}"); httpd.serve_forever()
-```
+`design_finish/` has no build step and no dev server of its own — `backend/main.py`
+serves it directly (`UI_DIR`, mounted alongside the API), the same way it does
+in production. There's nothing extra to run: start the backend
+(above) and open it in a browser.
 
 ```bash
-python serve_design_finish.py
-# open http://localhost:5500/01-register.html
+# with the backend running from the step above
+open http://127.0.0.1:8000/            # redirects to 01-register.html
 ```
 
-### Frontend — ui/ (React, the deploy target)
+Since FastAPI reads these files fresh off disk on every request (no build
+step, no bundling), editing any `design_finish/*.html` or `assets/app.js` and
+reloading the browser picks up the change immediately — only editing Python
+under `backend/` requires restarting the server (`uvicorn --reload` can be
+unreliable on Windows; see the note above).
 
-```bash
-cd ui
-npm install
-npm run dev
-```
+`ui/` is not part of this workflow. It still builds (`cd ui && npm install &&
+npm run dev`) if you want to poke at it, but it isn't wired to anything
+deployed.
 
 ### Supabase setup
 
@@ -418,11 +398,13 @@ npm run dev
 
 ## Deployment
 
-`render.yaml` defines one Render web service: it builds `ui/` (`npm ci && npm
-run build`), installs `backend/requirements.txt`, then runs `uvicorn
-main:app` from `backend/`, which serves the built `ui/dist` as static files
-alongside the API. `design_finish/` is not part of the deploy path; it is a
-local/demo-only surface today.
+`render.yaml` defines one Render web service: it installs
+`backend/requirements.txt`, then runs `uvicorn main:app` from `backend/`,
+which serves `design_finish/` directly as static pages alongside the API (see
+`UI_DIR` in `backend/main.py`) — `/` redirects to `01-register.html`, every
+other path serves the matching file under `design_finish/` if it exists, and
+`assets/` is mounted for `app.js`/CSS/images. `ui/` is not part of the deploy
+path.
 
 Environment variables (set in the Render dashboard, never committed):
 `OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CORS_ORIGINS`, and
@@ -435,9 +417,10 @@ Tracked honestly rather than hidden:
 
 - **Auth is not verified server-side.** See [Security model](#security-model)
   — the top priority before any real deployment.
-- **`ui/` is behind `design_finish/`.** The React app is the deploy target but
-  the static prototype is where every feature has actually been built and
-  wired to the live API. Porting `design_finish/` into `ui/` is outstanding.
+- **`ui/` is unused and behind `design_finish/`.** The React scaffold still
+  exists in the repo and still builds, but it's no longer part of the deploy
+  path or local dev workflow — it never reached parity with `design_finish/`,
+  which is what's actually wired to the live API and deployed.
 - **`supabase/rls.sql` doesn't match the real schema** and will silently do
   nothing useful (or error) as written.
 - **ElevenLabs speech-to-text is not implemented.** The "Say" flow accepts

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, Response, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator, Field
 from core.rag import LumiRAG
@@ -27,7 +27,9 @@ from domain.report import Report as ReportDomain
 logger = logging.getLogger(__name__)
 
 BACKEND_DIR = Path(__file__).resolve().parent
-UI_DIST_DIR = (BACKEND_DIR.parent / "ui" / "dist").resolve()
+# design_finish/ is the actively developed frontend (static HTML/JS, no build
+# step, wired to the real API) — this is what gets deployed. See README.md.
+UI_DIR = (BACKEND_DIR.parent / "design_finish").resolve()
 
 app = FastAPI(title="Lumi API")
 
@@ -571,26 +573,29 @@ def chat(req: ChatRequest):
     return {"answer": answer, "sources": sources, "extracted_symptoms": extracted_symptoms}
 
 
-if UI_DIST_DIR.exists():
-    assets_dir = UI_DIST_DIR / "assets"
+if UI_DIR.exists():
+    assets_dir = UI_DIR / "assets"
     if assets_dir.exists():
         app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="ui-assets")
 
+    # design_finish/ is a flat set of named HTML pages, not a client-routed
+    # SPA — there's no index.html shell to fall back to. "/" redirects to the
+    # sign-up page; any other path serves that exact file if it exists.
     @app.get("/")
     def serve_root():
-        return FileResponse(UI_DIST_DIR / "index.html")
+        return RedirectResponse(url="/01-register.html")
 
     @app.get("/{path:path}")
-    def serve_spa(path: str):
+    def serve_page(path: str):
         # Keep API paths handled by API routes only.
         if path.startswith("api/"):
             raise HTTPException(status_code=404, detail="Not found")
-        requested = (UI_DIST_DIR / path).resolve()
-        if requested.is_file() and str(requested).startswith(str(UI_DIST_DIR)):
+        requested = (UI_DIR / path).resolve()
+        if requested.is_file() and str(requested).startswith(str(UI_DIR)):
             return FileResponse(requested)
-        return FileResponse(UI_DIST_DIR / "index.html")
+        raise HTTPException(status_code=404, detail="Not found")
 else:
-    logger.warning("UI build not found at %s; only API routes are available.", UI_DIST_DIR)
+    logger.warning("UI directory not found at %s; only API routes are available.", UI_DIR)
 
 
 if __name__ == "__main__":
